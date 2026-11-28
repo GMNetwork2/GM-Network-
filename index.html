@@ -13,6 +13,7 @@
 <meta http-equiv="Expires" content="0">
 <title>GM Network | Shop · Earn · Grow Together</title>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- ===== SECTION 02: GLOBAL DISPLAY & THEME ===== -->
 <style>
 /* ===== SWEETALERT RESPONSIVE FIX (No more cut-off screens) ===== */
 .swal2-popup {
@@ -388,6 +389,27 @@ input[type="file"]::file-selector-button:hover {
     padding: 10px 0;
     width: 100%;
     overflow-wrap: anywhere;
+}
+#paymentProofBox .proof-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 10px 22px;
+    box-sizing: border-box;
+    background: var(--gold);
+    color: var(--g) !important;
+    border: 1px solid var(--gold);
+    border-radius: 9px;
+    font-weight: 800;
+    text-decoration: none;
+    text-align: center;
+    margin-top: 5px;
+    box-shadow: 0 3px 10px rgba(229, 185, 83, 0.16);
+}
+#paymentProofBox .proof-view-btn:hover {
+    background: #ffd66e;
+    border-color: #ffd66e;
 }
 #paymentProofBox input[type="file"] {
     width: 100%;
@@ -2307,6 +2329,7 @@ body.gm-admin-page-open{overflow:hidden!important}
 'use strict';
 
 const MY_EASYPAISA = '03082276093';
+// ===== SECTION 01: CONFIGURATION (SUPABASE & GLOBAL SETTINGS) =====
 const SUPABASE_URL = 'https://kgkeyrhjbwcoaiqlrqqd.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_15GSe0dxAxr6whvPkNwZsw_fgJ0_tHs';
 
@@ -2588,6 +2611,7 @@ function toggleGMInspiration() {
     }
 }
 
+// ===== SECTION 18: INITIALIZATION (APP START & EVENT LISTENERS) =====
 async function init() {
     // Supabase script load hone ka intezar karein
     let retries = 0;
@@ -2718,6 +2742,7 @@ function switchAuth(type) {
     $('btnShowSignUp').classList.toggle('active', type === 'signup');
 }
 
+// ===== SECTION 03: AUTHENTICATION (LOGIN, SIGNUP & PASSWORD) =====
 async function signIn() {
     if (!sb) return alert('Backend is not connected.');
     const email = $('loginEmail').value.trim();
@@ -2873,6 +2898,7 @@ async function confirmPasswordReset() {
     await sb.auth.signOut();
 }
 
+// ===== SECTION 13: TEAM & REFERRAL SYSTEM =====
 async function signUp() {
     if (!sb) return alert('Backend is not connected.');
     const email = $('regEmail').value.trim(), password = $('regPassword').value, fullName = $('regFullname').value.trim(), refCode = $('regRefCode').value.trim().toUpperCase();
@@ -2916,6 +2942,7 @@ async function signOut() {
     await updateAuth();
 }
 
+// ===== SECTION 04: USER PROFILE & MEMBER DETAILS =====
 async function loadProfile() {
     if (!user || !sb) return;
     const { data: profile, error } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
@@ -2942,7 +2969,8 @@ async function loadProfile() {
     if($('profCommission')) $('profCommission').textContent = convertMoney(Number(totalComm).toFixed(2));
     if($('nc')) $('nc').textContent = convertMoney(Number(totalComm).toFixed(2));
 
-    // 🌟 نیا سسٹم: کوائنز کا بالکل درست حساب (Total - Downline)
+    // ===== SECTION 06: COINS & RANK SYSTEM =====
+// 🌟 نیا سسٹم: کوائنز کا بالکل درست حساب (Total - Downline)
     const totalPoints = Number(profile.points || 0);
 
     // Keep the VIP dashboard banner and progress connected to the same existing rank ladder.
@@ -3493,6 +3521,7 @@ function searchFromHome() {
     searchProductsByText(q);
 }
 
+// ===== SECTION 09: PRODUCTS MANAGEMENT =====
 async function loadProducts(forceRefresh = false) {
     if (!sb) return;
     const el = $('productList');
@@ -4479,6 +4508,7 @@ async function markazCall(action, extra={}) {
   if(!data?.success)throw new Error(data?.error||'Markaz request failed');return data;
 }
 function markazStatus(message,error=false){const el=$('markazImportStatus');if(el){el.textContent=message;el.className='status'+(error?' error':'');}}
+// ===== SECTION 12: MARKAZ INTEGRATION =====
 async function loadMarkazCategories(){
   const sel=$('markazCategorySelect');markazStatus('Markaz کیٹیگریز لوڈ ہو رہی ہیں…');
   try{const d=await markazCall('categories');if(!Array.isArray(d.categories)||!d.categories.length)throw new Error('کوئی کیٹیگری موصول نہیں ہوئی۔');
@@ -4928,6 +4958,7 @@ async function importCJProduct(pid) {
 
 // Securely request CJ token creation/refresh through the protected Supabase Edge Function.
 // The CJ API key and returned access/refresh tokens are never exposed to browser code.
+// ===== SECTION 11: CJ INTEGRATION =====
 async function connectCJIntegration() {
     if (!isAdmin || !sb || !user) {
         await gmPopup('اس فیچر کے لیے ایڈمن اکاؤنٹ سے سائن اِن کریں۔', 'Admin Access Required', 'warning');
@@ -5161,6 +5192,7 @@ async function gmCacheAllProductImages() {
     }
 }
 
+// ===== SECTION 15: ADMIN PANEL =====
 async function loadAdmin() {
     if (!isAdmin || !sb) return;
     await Promise.all([checkSystemLockStatus(), loadDeliveryCharge(true)]);
@@ -5428,6 +5460,7 @@ async function searchAdminMember() {
 
 // Admin-triggered password reset through the protected Supabase Edge Function.
 // The Service Role Key stays on the server; it is never exposed in this HTML file.
+// ===== SECTION 17: SECURITY & PERMISSIONS =====
 async function adminResetMemberPassword(userId) {
     if (!isAdmin || !sb) return alert('Admin access required.');
     if (!userId) return alert('Member account ID is missing.');
@@ -5558,7 +5591,7 @@ async function showOrderDetails(id, phone, address, orderStatus, name, price, bu
     } else $('orderDetailMemberCode').textContent = '—';
 
     const proofBox = $('paymentProofBox'); proofBox.innerHTML = '';
-    if (paymentProof) proofBox.innerHTML = `<div class="item"><span>Payment Proof</span><a href="${esc(paymentProof)}" target="_blank" rel="noopener noreferrer" style="color:var(--g); font-weight:bold;">View Screenshot</a></div>`;
+    if (paymentProof) proofBox.innerHTML = `<div class="item"><span>Payment Proof</span><a class="proof-view-btn" href="${esc(paymentProof)}" target="_blank" rel="noopener noreferrer">View Screenshot</a></div>`;
     else proofBox.innerHTML = `<div class="item"><span>Payment Proof</span><b class="muted">Not uploaded</b></div>`;
     
     if (isAdmin) { const changeBox = document.createElement('div'); changeBox.className = 'item'; changeBox.innerHTML = `<span>Change Proof</span><input type="file" id="adminProofUpload" accept="image/*" style="width:auto;"><button class="primary small-btn" onclick="adminChangeProof('${esc(id)}')">Upload</button>`; proofBox.append(changeBox); }
@@ -5637,6 +5670,7 @@ async function adminChangeProof(orderId) {
     alert('Proof updated successfully.'); await loadAdmin(); closeOrderDetailModal();
 }  
 // Server-side USD order settlement. Run GM_Network_USD_Migration.sql in Supabase first.
+// ===== SECTION 05: COMMISSION ENGINE (DIRECT / UPLINE / RANK) =====
 async function processOrderRewards(orderId, reverse = false) {
     if (!sb) throw new Error('Database connection is unavailable.');
     if (!reverse && await checkSystemLockStatus()) throw new Error('System is LOCKED. New rewards are paused.');
@@ -6418,6 +6452,7 @@ function backToProductView() {
     $('productViewPage').classList.remove('hidden');
 }
 
+// ===== SECTION 10: SHOPPING & ORDERS =====
 function openCheckoutPage() {
     if (!user) return alert('Please sign in to place an order.');
     if (!checkoutData) return;
@@ -6539,6 +6574,7 @@ async function submitCheckout() {
 }
 
 
+// ===== SECTION 07: WALLET SYSTEM =====
 async function loadMyWallet() {
     if (!user || !sb) return;
     await checkDepositStatus();
@@ -7451,6 +7487,7 @@ async function unlockMemberDirect(userId) {
 // ==========================================
 // COMMISSION DISTRIBUTION HISTORY (ADMIN)
 // ==========================================
+// ===== SECTION 08: WALLET & COMMISSION HISTORY =====
 async function openCommissionHistoryModal() {
     if (!isAdmin || !sb) return alert('Admin access required.');
     Swal.fire({ title: 'Loading History...', allowOutsideClick: false, background: '#0d1c14', color: '#e5b853', didOpen: () => Swal.showLoading() });
@@ -8142,7 +8179,8 @@ document.addEventListener('DOMContentLoaded', init);
  }catch(e){for(let id of created){try{await sb.from('orders').delete().eq('id',id).eq('status','pending')}catch(_){}}status('proofStatus','Error: '+e.message,'error');btn.disabled=false;}};
  window.loadMemberOrders=async function(){let el=document.getElementById('memberOrdersList');if(!el)return;if(!user||!sb){el.textContent='آرڈرز دیکھنے کے لیے سائن اِن کریں۔';return}el.textContent='Loading…';let {data,error}=await sb.from('orders').select('*').eq('buyer_id',user.id).order('created_at',{ascending:false}).limit(50);if(error){el.textContent='آرڈرز لوڈ نہیں ہوئے: '+error.message;return}el.innerHTML=(data||[]).length?(data||[]).map(o=>`<div class="gm-notice"><div style="display:flex;justify-content:space-between;gap:8px"><b>Order …${safe(String(o.id).slice(-8))}</b><span class="gm-status">${safe(o.status||'pending')}</span></div><div class="muted">${safe(o.product_name||'Product order')} · ${safe(o.created_at?new Date(o.created_at).toLocaleString():'')}</div><b>${money(o.total_usd??o.unit_price_usd??0)}</b>${o.payment_method==='cod'?`<div class="gm-cod-info"><b>Cash on Delivery</b><div>Tracking: ${safe(o.cod_tracking_number||'Awaiting dispatch')}</div>${o.cod_tracking_url?`<a href="${safe(o.cod_tracking_url)}" target="_blank" rel="noopener">Track parcel ↗</a>`:''}${o.payment_proof?'<small>Proof submitted — awaiting Admin verification.</small>':`<label>Upload delivery / payment proof<input type="file" accept="image/*" id="codProof-${safe(o.id)}"></label><button class="gm-cod-upload-btn" onclick="uploadCodDeliveryProof('${safe(o.id)}')">Submit Proof</button>`}</div>`:''}<button class="gm-icon-btn" onclick="document.getElementById('trackOrderId').value='${safe(o.id)}';trackOrderById()">Track</button></div>`).join(''):'<div class="gm-notice">ابھی کوئی آرڈر موجود نہیں۔</div>'};
  window.trackOrderById=async function(){let id=document.getElementById('trackOrderId').value.trim(),el=document.getElementById('trackOrderResult');if(!id)return gmMsg('مکمل Order ID درج کریں۔','warning');if(!user||!sb)return gmMsg('پہلے سائن اِن کریں۔','warning');el.textContent='Searching…';let q=sb.from('orders').select('id,status,created_at,total_usd,unit_price_usd,shipping_address').eq('id',id);if(!isAdmin)q=q.eq('buyer_id',user.id);let {data,error}=await q.maybeSingle();if(error||!data){el.innerHTML='<p class="status error">آرڈر نہیں ملا۔ Order ID دوبارہ چیک کریں۔</p>';return}let steps=['pending','confirmed','delivered'],st=String(data.status||'pending').toLowerCase();el.innerHTML=`<div class="gm-notice"><b>Order …${safe(String(data.id).slice(-8))}</b><p>Status: <span class="gm-status">${safe(st)}</span></p><div style="display:flex;justify-content:space-between;gap:5px;margin:12px 0">${steps.map(x=>`<span style="font-size:10px;color:${x===st||steps.indexOf(x)<steps.indexOf(st)?'var(--gold)':'var(--muted)'}">${x===st?'●':'○'} ${x}</span>`).join('')}</div><div class="muted">${safe(data.created_at?new Date(data.created_at).toLocaleString():'')} · ${money(data.total_usd??data.unit_price_usd??0)}</div></div>`};
- window.loadGMNotifications=async function(){let el=document.getElementById('gmNotificationsList');if(!el)return;if(!user||!sb){el.textContent='نوٹیفکیشنز کے لیے سائن اِن کریں۔';return}el.textContent='Loading…';let {data,error}=await sb.from('orders').select('id,status,created_at,total_usd').eq('buyer_id',user.id).order('created_at',{ascending:false}).limit(20);if(error){el.textContent='Notifications unavailable: '+error.message;return}let rows=(data||[]).map(o=>({date:o.created_at,title:'Order update',body:`Order …${String(o.id).slice(-8)} · ${o.status||'pending'} · ${money(o.total_usd||0)}`,icon:'📦'}));(products()||[]).filter(p=>p.active!==false&&Number(p.discount_percent||0)>0).slice(0,5).forEach(p=>rows.push({date:null,title:'Special Offer',body:`${p.name} · ${Number(p.discount_percent)}% OFF · ${money(itemPrice(p))}`,icon:'🏷️'}));try{let cr=await sb.from('commission_logs').select('commission_amount,type,created_at,order_id').eq('user_id',user.id).order('created_at',{ascending:false}).limit(10);if(!cr.error)(cr.data||[]).forEach(c=>rows.push({date:c.created_at,title:'New Commission',body:`${c.type||'Commission'} · +${money(c.commission_amount||0)}`,icon:'🎁'}));}catch(_){}rows.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));el.innerHTML=rows.length?rows.slice(0,25).map(n=>`<div class="gm-notice"><b>${n.icon||'🔔'} ${safe(n.title)}</b><div>${safe(n.body)}</div><small class="muted">${safe(n.date?new Date(n.date).toLocaleString():'')}</small></div>`).join(''):'<div class="gm-notice">فی الحال کوئی نئی اپڈیٹ نہیں۔</div>'};
+ // ===== SECTION 16: NOTIFICATIONS & ALERTS =====
+window.loadGMNotifications=async function(){let el=document.getElementById('gmNotificationsList');if(!el)return;if(!user||!sb){el.textContent='نوٹیفکیشنز کے لیے سائن اِن کریں۔';return}el.textContent='Loading…';let {data,error}=await sb.from('orders').select('id,status,created_at,total_usd').eq('buyer_id',user.id).order('created_at',{ascending:false}).limit(20);if(error){el.textContent='Notifications unavailable: '+error.message;return}let rows=(data||[]).map(o=>({date:o.created_at,title:'Order update',body:`Order …${String(o.id).slice(-8)} · ${o.status||'pending'} · ${money(o.total_usd||0)}`,icon:'📦'}));(products()||[]).filter(p=>p.active!==false&&Number(p.discount_percent||0)>0).slice(0,5).forEach(p=>rows.push({date:null,title:'Special Offer',body:`${p.name} · ${Number(p.discount_percent)}% OFF · ${money(itemPrice(p))}`,icon:'🏷️'}));try{let cr=await sb.from('commission_logs').select('commission_amount,type,created_at,order_id').eq('user_id',user.id).order('created_at',{ascending:false}).limit(10);if(!cr.error)(cr.data||[]).forEach(c=>rows.push({date:c.created_at,title:'New Commission',body:`${c.type||'Commission'} · +${money(c.commission_amount||0)}`,icon:'🎁'}));}catch(_){}rows.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));el.innerHTML=rows.length?rows.slice(0,25).map(n=>`<div class="gm-notice"><b>${n.icon||'🔔'} ${safe(n.title)}</b><div>${safe(n.body)}</div><small class="muted">${safe(n.date?new Date(n.date).toLocaleString():'')}</small></div>`).join(''):'<div class="gm-notice">فی الحال کوئی نئی اپڈیٹ نہیں۔</div>'};
  window.loadGMAdminReports=async function(){if(!isAdmin||!sb)return gmMsg('Admin access required.','error');let el=document.getElementById('gmAdminReportsContent')||document.getElementById('gmAdminReportsInline');if(!el)return;el.textContent='Loading report…';let {data,error}=await sb.from('orders').select('id,status,total_usd,subtotal_usd,created_at');if(error){el.textContent='Report could not load: '+error.message;return}let a=data||[],sum=a.filter(x=>!['cancelled','refunded'].includes(String(x.status||'').toLowerCase())).reduce((n,x)=>n+Number(x.total_usd??x.subtotal_usd??0),0),count=(st)=>a.filter(x=>String(x.status||'').toLowerCase()===st).length;let html=`<div class="stats"><div class="stat"><small>Total Orders</small><strong>${a.length}</strong></div><div class="stat"><small>Gross Order Value*</small><strong>${money(sum)}</strong></div><div class="stat"><small>Pending</small><strong>${count('pending')}</strong></div><div class="stat"><small>Confirmed</small><strong>${count('confirmed')}</strong></div><div class="stat"><small>Delivered</small><strong>${count('delivered')}</strong></div><div class="stat"><small>Cancelled / Refunded</small><strong>${count('cancelled')+count('refunded')}</strong></div></div><p class="muted" style="font-size:11px">*یہ آرڈرز کی درج شدہ مالیت ہے، تصدیق شدہ اکاؤنٹنگ آمدنی نہیں۔</p>`;el.innerHTML=html;let inline=document.getElementById('gmAdminReportsInline');if(inline&&inline!==el)inline.innerHTML=html};
  window.loadGMTeamRewards=function(){let p=myProfile||{};let set=(id,v)=>{let e=document.getElementById(id);if(e)e.textContent=v};set('gmTeamCoins',p.points??'—');set('gmTeamCommission',money(p.total_commission??0));let coins=Number(p.points||0),rank=coins>=1000000?'Crown Diamond 💠':coins>=200000?'Diamond 👑':coins>=50000?'Platinum 💎':coins>=12000?'Gold 🥇':coins>=3000?'Silver 🥈':'Bronze 🥉';set('gmTeamRank',rank);if(!user)set('gmTeamMembers','—');};
  // Extend navigation lifecycle without changing the existing auth / admin guards.
@@ -9611,6 +9649,7 @@ body.gm-menu-scroll-lock{position:fixed!important;overflow:hidden!important;widt
 .gm-hub-card textarea{min-height:100px;resize:vertical}.gm-hub-reply-row{border-radius:15px!important;padding:14px!important}.gm-hub-member-list{max-height:260px!important}
 @media(max-width:380px){.gm-hub-media-actions{gap:7px}.gm-hub-studio .gm-hub-attach,.gm-hub-record-btn{min-height:100px;padding:10px 6px!important}.gm-hub-feed-heading h3{font-size:19px}.gm-hub-feed-heading>span{font-size:7px}}
 </style>
+<!-- ===== SECTION 14: TEAM HUB (MESSAGES, VOICE & MEDIA) ===== -->
 <script id="gm-team-hub-code">
 (function(){
 'use strict';

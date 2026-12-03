@@ -10459,6 +10459,120 @@ if(typeof originalMemberLoad==='function')window.loadMemberOrders=async function
 })();
 </script>
 
+
+
+<style id="gm-no-page-scroll-animation-fix">
+/* Main app screens should switch instantly; keep product/gallery slider motion intact. */
+html, body { scroll-behavior: auto !important; }
+.view,
+.view:not(.hidden),
+.view.gm-page-enter,
+.view.gm-page-enter:not(.hidden),
+.gm-page-enter {
+  animation: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .view, .view:not(.hidden) { animation: none !important; }
+}
+</style>
+<script id="gm-all-sections-exact-navigation-fix">
+(function () {
+  'use strict';
+  if (window.__gmAllSectionsExactNavigationFix) return;
+  window.__gmAllSectionsExactNavigationFix = true;
+
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  function getScrollSnapshot() {
+    const positions = [];
+    const nodes = document.querySelectorAll('body *');
+    for (const el of nodes) {
+      if (!el.id || el.hidden || el.classList?.contains('hidden')) continue;
+      const style = getComputedStyle(el);
+      const canScrollY = /(auto|scroll|overlay)/.test(style.overflowY) && el.scrollHeight > el.clientHeight + 2;
+      const canScrollX = /(auto|scroll|overlay)/.test(style.overflowX) && el.scrollWidth > el.clientWidth + 2;
+      if ((canScrollY && el.scrollTop > 0) || (canScrollX && el.scrollLeft > 0)) {
+        positions.push({ id: el.id, top: el.scrollTop || 0, left: el.scrollLeft || 0 });
+      }
+    }
+    return { windowY: Math.max(0, window.scrollY || window.pageYOffset || 0), positions };
+  }
+
+  function saveEntry() {
+    const state = history.state;
+    if (!state || !state.page) return;
+    const snap = getScrollSnapshot();
+    try {
+      history.replaceState({ ...state, scrollY: snap.windowY, gmScrollSnapshot: snap }, '', location.href);
+    } catch (_) {}
+  }
+
+  const originalPush = history.pushState.bind(history);
+  history.pushState = function (state, title, url) {
+    saveEntry();
+    return originalPush(state, title, url);
+  };
+
+  let restoreId = 0;
+  let restoring = false;
+  function restoreEntry(state) {
+    const id = ++restoreId;
+    const snap = state && state.gmScrollSnapshot;
+    const y = Math.max(0, Number(snap?.windowY ?? state?.scrollY) || 0);
+    restoring = true;
+
+    const apply = () => {
+      if (id !== restoreId) return;
+      // First restore the document, then any independently scrolling section/panel.
+      window.scrollTo(0, y);
+      if (Array.isArray(snap?.positions)) {
+        for (const item of snap.positions) {
+          const el = item && item.id ? document.getElementById(item.id) : null;
+          if (!el) continue;
+          el.scrollTop = Math.max(0, Number(item.top) || 0);
+          el.scrollLeft = Math.max(0, Number(item.left) || 0);
+        }
+      }
+    };
+
+    requestAnimationFrame(() => {
+      apply();
+      requestAnimationFrame(apply);
+      setTimeout(apply, 100);
+      setTimeout(() => {
+        apply();
+        if (id === restoreId) restoring = false;
+      }, 260);
+    });
+  }
+
+  // Registered after the app's handlers so the final position wins after
+  // Quiz / Rewards / Team / Dashboard views have been made visible again.
+  window.addEventListener('popstate', event => {
+    restoreEntry(event.state || history.state || {});
+  });
+
+  let frame = 0;
+  window.addEventListener('scroll', () => {
+    if (restoring || frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      saveEntry();
+    });
+  }, { passive: true });
+
+  // Save nested-panel positions too, even when the user leaves via an app button.
+  document.addEventListener('click', event => {
+    const trigger = event.target?.closest?.('button, a, [role="button"]');
+    if (!trigger) return;
+    const state = history.state;
+    if (state?.page) saveEntry();
+  }, true);
+})();
+</script>
+
 </body>
 </html>
 

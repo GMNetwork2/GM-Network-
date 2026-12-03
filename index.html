@@ -1483,25 +1483,41 @@ body.gm-admin-page-open{overflow:hidden!important}
     </footer>
     </div><!-- /homeStandardPane -->
 
-    <div id="homeGlobalPane" class="hidden">
-      <div class="shop-hero gm-global-hero-click" role="link" tabindex="0" aria-label="Explore Global Products" onclick="goToAllGlobalProducts()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goToAllGlobalProducts();}">
-        <img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=85&w=1600&auto=format&fit=crop" alt="Global collection" loading="lazy">
-        <div class="shop-hero-content global-hero-copy"><div class="hero-kicker">GM NETWORK <span aria-hidden="true">·</span> GLOBAL COLLECTION</div><h1><span>Discover More.</span><span>Shop Worldwide.</span></h1><p>Explore a world of carefully selected products, with the trusted shopping experience of GM Network.</p><button class="primary global-hero-cta" type="button" onclick="event.stopPropagation();goToAllGlobalProducts()">Explore All Products <span aria-hidden="true">→</span></button></div>
+    <div id="homeGlobalPane" class="hidden gm-global-home-redesign">
+      <div class="gm-global-welcome">
+        <span class="gm-global-welcome-mark">GM</span>
+        <div><strong>Welcome to GM Network</strong><small>Shop Smart · Earn More · Live Better</small></div>
+        <button type="button" onclick="openGlobalAccount()">♛ Join VIP</button>
       </div>
       <div id="globalBannerSlider" class="gm-global-banner-slider" aria-label="Global Products banners"><div class="banner-placeholder">Global Collection</div></div>
-      <section class="home-section gm-global-section"><div class="home-section-head"><div><h2>✨ Global New Arrivals</h2><p>Explore the latest additions.</p></div></div><div id="homeGlobalArrivals"><p class="muted">Loading…</p></div></section>
-      <div class="gm-global-top-actions" aria-label="Global store search">
-        <button type="button" class="gm-global-top-action gm-global-search-only" onclick="focusGlobalSearch()" aria-label="Search products"><span aria-hidden="true">⌕</span><small>Search Products</small></button>
-      </div>
-      <div class="home-search"><input id="homeGlobalSearch" type="search" placeholder="Search global products…" aria-label="Search global products" onkeydown="if(event.key==='Enter')searchHomeGlobal()"></div>
-      <section class="home-section gm-global-section"><div class="home-section-head"><div><h2>Shop Global Categories</h2><p>Browse by the collection you need.</p></div></div>
-        <div id="homeGlobalCategoryFolders"><p class="muted">Global categories will appear here automatically.</p></div>
+      <div class="gm-global-search-wrap"><input id="homeGlobalSearch" type="search" placeholder="Search watches, perfumes, wallets…" aria-label="Search global products" oninput="searchHomeGlobalLive(this.value)"><span aria-hidden="true">⌕</span></div>
+
+      <section class="gm-global-home-categories">
+        <div class="gm-global-home-heading"><h2>Explore Categories</h2><span>Swipe to explore →</span></div>
+        <div id="homeGlobalCategoryFolders"><p class="muted">Categories will appear here.</p></div>
       </section>
-      <section class="home-section gm-global-section"><div class="home-section-head"><div><h2>⭐ Featured Global Collection</h2><p>Selected products from our global range.</p></div></div><div id="homeGlobalFeatured"><p class="muted">Loading…</p></div></section>
-      <section class="home-section gm-global-section"><div class="home-section-head"><div><h2>🔥 Global Best Sellers</h2><p>Popular products in this collection.</p></div></div><div id="homeGlobalBest"><p class="muted">Loading…</p></div></section>
-      <section class="home-section" id="globalAllProducts"><div class="home-section-head"><div><h2>🌟 All Global Products</h2><p>Browse the complete collection.</p></div></div>
-        <div id="homeGlobalCategorySections"><p class="muted">Global category folders will appear here automatically.</p></div>
-        <div class="product-grid" id="homeGlobalAll" style="display:grid;"><p class="muted">Loading…</p></div>
+
+      <section class="gm-global-rewards-lounge" aria-label="Rewards and member benefits">
+        <div class="gm-global-rewards-title"><span>♛</span><div><strong>YOUR REWARDS LOUNGE</strong><small>Every purchase can take you one step further</small></div></div>
+        <div class="gm-global-rewards-row">
+          <button type="button" onclick="tab('team')"><span>🎁</span><b>Daily Rewards</b><small>Get Free Coins</small></button>
+          <button type="button" onclick="tab('team')"><span>🪙</span><b>Earn Coins</b><small>Shop & Earn</small></button>
+          <button type="button" onclick="tab('team')"><span>👥</span><b>Refer & Earn</b><small>Invite Friends</small></button>
+          <button type="button" onclick="tab('team')"><span>👑</span><b>VIP Benefits</b><small>Unlock More</small></button>
+        </div>
+      </section>
+
+      <section class="gm-global-home-products" id="globalAllProducts">
+        <div class="gm-global-home-heading gm-global-products-heading"><div><h2>GLOBAL COLLECTION</h2><small>Discover something you love</small></div><button type="button" onclick="clearHomeGlobalFilter()">View All →</button></div>
+        <div class="gm-global-filter-tabs" id="gmGlobalPlacementFilters" role="group" aria-label="Filter products">
+          <button type="button" class="is-active" data-placement="all" onclick="setHomeGlobalPlacement('all',this)">All Products</button>
+          <button type="button" data-placement="new" onclick="setHomeGlobalPlacement('new',this)">New Arrivals</button>
+          <button type="button" data-placement="featured" onclick="setHomeGlobalPlacement('featured',this)">Featured</button>
+          <button type="button" data-placement="best" onclick="setHomeGlobalPlacement('best',this)">Best Sellers</button>
+          <button type="button" data-placement="premium" onclick="setHomeGlobalPlacement('premium',this)">Premium</button>
+        </div>
+        <div id="homeGlobalAll" class="gm-global-home-product-grid"><p class="muted">Loading products…</p></div>
+        <div id="homeGlobalLoadStatus" class="gm-global-load-status" aria-live="polite">Scroll to discover more products</div>
       </section>
     </div><!-- /homeGlobalPane -->
 </section>
@@ -4235,22 +4251,83 @@ function openGlobalAccount() {
   if (typeof menuTab === 'function') menuTab(signedIn ? 'my-account' : 'account');
   else if (typeof tab === 'function') tab(signedIn ? 'my-account' : 'account');
 }
+function gmGlobalGetBaseProducts() {
+  const all=(window.gmGlobalVisitProducts||window.globalProductsData||[]).filter(p=>p&&p.active!==false);
+  const category=window.gmGlobalHomeCategory||'All Products';
+  return category==='All Products'?all:all.filter(p=>gmGlobalCategoryMatches(p,category));
+}
+function gmGlobalApplyPlacement(items) {
+  const mode=window.gmGlobalHomePlacement||'all';
+  if(mode==='new') return items.filter(p=>p.show_in_new_arrivals===true);
+  if(mode==='featured') return items.filter(p=>p.show_in_featured===true);
+  if(mode==='best') return items.filter(p=>p.show_in_best_sellers===true);
+  if(mode==='premium') return items.filter(p=>p.show_in_premium===true);
+  return items;
+}
+function gmGlobalRenderHomeCollection(reset=true) {
+  const target=$('homeGlobalAll'), status=$('homeGlobalLoadStatus');
+  if(!target)return;
+  const q=String($('homeGlobalSearch')?.value||'').trim().toLowerCase();
+  let rows=gmGlobalApplyPlacement(gmGlobalGetBaseProducts());
+  if(q) rows=rows.filter(p=>[p.name,p.category,p.category_folder,p.description].some(v=>String(v||'').toLowerCase().includes(q)));
+  window.gmGlobalFilteredProducts=rows;
+  if(reset)window.gmGlobalVisibleCount=24;
+  const visible=rows.slice(0,window.gmGlobalVisibleCount||24);
+  gmRenderGlobalProductCards(visible,target);
+  if(status)status.textContent=visible.length<rows.length?`Showing ${visible.length} of ${rows.length} products · Scroll for more`:`${rows.length} products in this collection`;
+  gmGlobalObserveMore();
+}
+function gmGlobalObserveMore(){
+  const sentinel=$('homeGlobalLoadStatus');
+  if(!sentinel||window.gmGlobalMoreObserver)return;
+  if('IntersectionObserver' in window){
+    window.gmGlobalMoreObserver=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)){
+        const total=(window.gmGlobalFilteredProducts||[]).length;
+        if((window.gmGlobalVisibleCount||24)<total){
+          window.gmGlobalVisibleCount=Math.min(total,(window.gmGlobalVisibleCount||24)+24);
+          gmGlobalRenderHomeCollection(false);
+        }
+      }
+    },{root:null,rootMargin:'500px 0px',threshold:0});
+    window.gmGlobalMoreObserver.observe(sentinel);
+  }
+}
 function searchHomeGlobal() {
-  const q = String($('homeGlobalSearch')?.value || '').trim().toLowerCase();
-  const all = (window.globalProductsData || []).filter(p => p.active !== false);
-  const matches = q ? all.filter(p => [p.name,p.category,p.description].some(v => String(v || '').toLowerCase().includes(q))) : all;
-  const target=$('homeGlobalAll'); if(target){target.style.display='grid';gmRenderGlobalProductCards(matches,target);target.scrollIntoView({behavior:'smooth',block:'start'});}
+  gmGlobalRenderHomeCollection(true);
+  const target=$('homeGlobalAll');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function gmGlobalCategoryMatches(product, category) {
   const wanted = String(category || '').trim().toLocaleLowerCase();
-  if (!wanted || wanted === 'all') return true;
+  if (!wanted || wanted === 'all' || wanted === 'all products') return true;
   const values = [product?.category_folder, product?.category].map(v => String(v || '').trim().toLocaleLowerCase()).filter(Boolean);
   return values.includes(wanted);
 }
 function filterHomeGlobal(category) {
-  // Category tiles open a dedicated collection view instead of scrolling the home page.
-  return openGlobalCategoryPage(category, 'home');
+  window.gmGlobalHomeCategory=category||'All Products';
+  document.querySelectorAll('#homeGlobalCategoryFolders [data-global-category]').forEach(el=>el.classList.toggle('is-selected',(el.getAttribute('data-global-category')||'')===window.gmGlobalHomeCategory));
+  const head=document.querySelector('#homeGlobalPane .gm-global-products-heading h2');
+  if(head)head.textContent=(window.gmGlobalHomeCategory!=='All Products'?gmCustomerText(window.gmGlobalHomeCategory).toUpperCase():'GLOBAL COLLECTION');
+  gmGlobalRenderHomeCollection(true);
+  const target=$('homeGlobalAll');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
 }
+function setHomeGlobalPlacement(mode,button){
+  window.gmGlobalHomePlacement=mode||'all';
+  document.querySelectorAll('#gmGlobalPlacementFilters [data-placement]').forEach(el=>el.classList.toggle('is-active',el===button || (!button&&el.dataset.placement===window.gmGlobalHomePlacement)));
+  const head=document.querySelector('#homeGlobalPane .gm-global-products-heading h2');
+  if(head)head.textContent=({all:'GLOBAL COLLECTION',new:'NEW ARRIVALS',featured:'FEATURED COLLECTION',best:'BEST SELLERS',premium:'PREMIUM COLLECTION'})[window.gmGlobalHomePlacement]||'GLOBAL COLLECTION';
+  gmGlobalRenderHomeCollection(true);
+}
+function clearHomeGlobalFilter(){
+  window.gmGlobalHomeCategory='All Products';
+  window.gmGlobalHomePlacement='all';
+  const search=$('homeGlobalSearch');if(search)search.value='';
+  document.querySelectorAll('#gmGlobalPlacementFilters [data-placement]').forEach(el=>el.classList.toggle('is-active',el.dataset.placement==='all'));
+  document.querySelectorAll('#homeGlobalCategoryFolders [data-global-category]').forEach(el=>el.classList.toggle('is-selected',(el.getAttribute('data-global-category')||'')==='All Products'));
+  const head=document.querySelector('#homeGlobalPane .gm-global-products-heading h2');if(head)head.textContent='GLOBAL COLLECTION';
+  gmGlobalRenderHomeCollection(true);
+}
+function searchHomeGlobalLive(value){gmGlobalRenderHomeCollection(true);}
 function openGlobalCategoryPage(category, sourcePane='page') {
   const all = (window.globalProductsData || []).filter(p => p && p.active !== false);
   const matches = all.filter(p => gmGlobalCategoryMatches(p, category));
@@ -4303,16 +4380,14 @@ function gmRenderGlobalProductCards(items, container) {
     const rating = Math.max(0, Math.min(5, Number(p.base_rating) || 5));
     const reviews = Number(p.base_reviews_count) || 0;
     const price = convertMoney(gmProductUsdPrice(p));
+    const tag=p.show_in_best_sellers===true?'BEST SELLER':p.show_in_featured===true?'FEATURED':p.show_in_new_arrivals===true?'NEW':p.show_in_premium===true?'PREMIUM':(Number(p.base_rating)>=4.7?'TOP RATED':'');
     return `<article class="product-card gm-global-compact-card" aria-label="${esc(name)}">
       <div class="gm-global-card-open" role="button" tabindex="0" aria-label="View ${esc(name)}" onclick="${openCard}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${openCard}}">
-        <img referrerpolicy="no-referrer" src="${esc(imgs[0])}" class="main-img" alt="${esc(name)}" loading="lazy">
-        <div class="product-info">
-          <h3 title="${esc(name)}">${esc(name)}</h3>
-          <div class="gm-global-card-rating"><span>${'★'.repeat(Math.round(rating))}${'☆'.repeat(5-Math.round(rating))}</span><small>${rating.toFixed(1)}${reviews ? ` · ${reviews}` : ''}</small></div>
-          <div class="price">${price}</div>
-        </div>
+        <div class="gm-global-image-wrap"><img referrerpolicy="no-referrer" src="${esc(imgs[0])}" class="main-img" alt="${esc(name)}" loading="lazy">${tag?`<span class="gm-global-product-tag">${tag}</span>`:''}</div>
+        <div class="product-info"><h3 title="${esc(name)}">${esc(name)}</h3><div class="price">${price}</div>${(p.base_rating!==null&&p.base_rating!==undefined&&p.base_rating!=='')?`<div class="gm-global-card-rating"><span>★</span><small>${rating.toFixed(1)}${reviews ? ` · ${reviews} reviews` : ''}</small></div>`:''}</div>
       </div>
-      <button type="button" class="gm-global-save-cart" onclick="event.preventDefault();event.stopPropagation();gmSaveCardToCart('${idArg}',this)">Save to Cart</button>
+      <button type="button" class="gm-global-wishlist" aria-label="Add to wishlist" onclick="event.preventDefault();event.stopPropagation();toggleWishlistItem('${idArg}')">♡</button>
+      <button type="button" class="gm-global-save-cart" aria-label="Add to cart" onclick="event.preventDefault();event.stopPropagation();gmSaveCardToCart('${idArg}',this)">🛒</button>
     </article>`;
   }).join('') || '<p class="muted">اس سیکشن میں ابھی کوئی پروڈکٹ دستیاب نہیں۔</p>';
 }
@@ -4336,15 +4411,13 @@ function gmRenderGlobalSlider(mount, items, sliderId, kind='products') {
   </div>`;
   const track = $(sliderId);
   if (kind === 'categories') {
-    track.innerHTML = rows.map(({name, count, pane}) => `<button type="button" class="category-card gm-global-category-card" data-global-category="${esc(name)}" data-global-pane="${pane || 'page'}"><span class="cat-icon">${globalCategoryIcon(name)}</span><h3>${esc(gmCustomerText(name)||'Products')}</h3><small>${count} Products</small></button>`).join('');
-    // Use real button listeners instead of inline anchor handlers: this prevents
-    // mobile taps from following href="#" and jumping to the top of the page.
+    track.innerHTML = rows.map(({name, count, pane, image}) => `<button type="button" class="category-card gm-global-category-card" data-global-category="${esc(name)}" data-global-pane="${pane || 'page'}"><span class="gm-global-category-image"><img src="${esc(image || 'https://placehold.co/320x320/101a13/e5b853?text=GM')}" alt="" loading="lazy"></span><h3>${esc(gmCustomerText(name)||'Products')}</h3><small>${count} Products</small></button>`).join('');
     track.querySelectorAll('[data-global-category]').forEach(card => {
       card.addEventListener('click', event => {
-        event.preventDefault();
-        event.stopPropagation();
+        event.preventDefault(); event.stopPropagation();
         const category = card.getAttribute('data-global-category') || '';
-        openGlobalCategoryPage(category, card.getAttribute('data-global-pane') || 'page');
+        if ((card.getAttribute('data-global-pane') || 'page') === 'home') filterHomeGlobal(category);
+        else openGlobalCategoryPage(category, 'page');
       }, { passive: false });
     });
   } else {
@@ -4367,11 +4440,11 @@ function renderGlobalCategoryFolders(products) {
   const groups=new Map();
   active.forEach(p=>{const name=String(p.category_folder||p.category||'Other Products').trim()||'Other Products';if(!groups.has(name))groups.set(name,[]);groups.get(name).push(p);});
   const entries=[...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
-  const categoryRows=entries.map(([name,items])=>({name,count:items.length,pane:'home'}));
-  const pageRows=entries.map(([name,items])=>({name,count:items.length,pane:'page'}));
+  const categoryRows=[{name:'All Products',count:active.length,pane:'home',image:(active[0]?.images||[]).find(Boolean)||active[0]?.image_url||''},...entries.map(([name,items])=>({name,count:items.length,pane:'home',image:(items[0]?.images||[]).find(Boolean)||items[0]?.image_url||''}))];
+  const pageRows=entries.map(([name,items])=>({name,count:items.length,pane:'page',image:(items[0]?.images||[]).find(Boolean)||items[0]?.image_url||''}));
   gmRenderGlobalSlider('homeGlobalCategoryFolders',categoryRows,'home-global-category-track','categories');
   gmRenderGlobalSlider('globalCategoryFolders',pageRows,'global-page-category-track','categories');
-  ['globalCategorySections','homeGlobalCategorySections'].forEach(id=>{
+  ['globalCategorySections'].forEach(id=>{
     const el=$(id); if(!el)return;
     const isHome=id==='homeGlobalCategorySections';
     const prefix=isHome?'home-global':'global-page';
@@ -4383,6 +4456,24 @@ function renderGlobalCategoryFolders(products) {
     },{passive:false}));
     entries.forEach(([name,items],i)=>gmRenderGlobalSlider(`${prefix}-folder-${i}`,items,`${prefix}-folder-track-${i}`,'products'));
   });
+}
+function gmGetGlobalVisitOrder(products){
+  const rows=(products||[]).slice();
+  const key=rows.map(p=>String(p.id)).sort().join('|');
+  if(window.gmGlobalVisitOrderKey===key && Array.isArray(window.gmGlobalVisitOrder)){
+    const byId=new Map(rows.map(p=>[String(p.id),p]));
+    window.gmGlobalVisitOrder=window.gmGlobalVisitOrder.map(p=>byId.get(String(p.id))).filter(Boolean);
+    return window.gmGlobalVisitOrder;
+  }
+  const groups=new Map();
+  rows.forEach(p=>{const category=String(p.category_folder||p.category||'Other Products').trim()||'Other Products';if(!groups.has(category))groups.set(category,[]);groups.get(category).push(p);});
+  const buckets=[...groups.values()];
+  for(let i=buckets.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[buckets[i],buckets[j]]=[buckets[j],buckets[i]];}
+  buckets.forEach(bucket=>bucket.sort((a,b)=>(Number(b.base_rating)||0)+Math.random()*0.65-((Number(a.base_rating)||0)+Math.random()*0.65)));
+  const mixed=[];let remaining=true;
+  while(remaining){remaining=false;for(const bucket of buckets){if(bucket.length){mixed.push(bucket.shift());remaining=true;}}}
+  window.gmGlobalVisitOrder=mixed; window.gmGlobalVisitOrderKey=key;
+  return mixed;
 }
 async function loadGlobalProducts() {
   const list=$('globalProductList');
@@ -4407,7 +4498,14 @@ async function loadGlobalProducts() {
   gmRenderGlobalSlider('homeGlobalBest',best,'home-global-best-track');
   renderGlobalCategoryFolders(active);
   if(list)gmRenderGlobalProductCards(active,list);
-  if($('homeGlobalAll')){const homeAll=$('homeGlobalAll');homeAll.style.display='grid';if(active.length)gmRenderGlobalProductCards(active,homeAll);else homeAll.innerHTML='<p class="muted">ابھی کوئی شائع شدہ Global Product دستیاب نہیں۔ Admin میں پروڈکٹ کا Active/Publish اسٹیٹس چیک کریں۔</p>';}
+  if($('homeGlobalAll')){
+    const homeAll=$('homeGlobalAll');homeAll.style.display='grid';
+    window.gmGlobalVisitProducts=gmGetGlobalVisitOrder(active);
+    if(typeof window.gmGlobalHomeCategory==='undefined')window.gmGlobalHomeCategory='All Products';
+    if(typeof window.gmGlobalHomePlacement==='undefined')window.gmGlobalHomePlacement='all';
+    if(active.length)gmGlobalRenderHomeCollection(true);
+    else homeAll.innerHTML='<p class="muted">ابھی کوئی شائع شدہ Global Product دستیاب نہیں۔ Admin میں پروڈکٹ کا Active/Publish اسٹیٹس چیک کریں۔</p>';
+  }
 }
 
 function filterGlobalProducts(category){
@@ -10045,6 +10143,322 @@ if(typeof originalMemberLoad==='function')window.loadMemberOrders=async function
   document.addEventListener('pointerup',function(event){if(event.pointerType==='touch')handleImageTap(event)},{capture:true,passive:false});
 })();
 </script>
+
+<style id="gm-global-home-premium-mobile-v2">
+#home #homeGlobalPane.gm-global-home-redesign{--gm-gold:#e8bd58;--gm-deep:#07110b;--gm-green:#10291d;color:#f5ead0;padding-bottom:24px}
+#home #homeGlobalPane .gm-global-welcome{display:flex;align-items:center;gap:11px;margin:10px 0 13px;padding:11px 13px;border-radius:15px;background:linear-gradient(110deg,#101d15,#050806 65%,#241906);box-shadow:0 5px 18px #0008;min-width:0}
+#home #homeGlobalPane .gm-global-welcome-mark{display:grid;place-items:center;flex:0 0 42px;height:42px;border:2px solid var(--gm-gold);border-radius:50%;font-family:Georgia,serif;font-size:18px;color:var(--gm-gold);font-weight:900}
+#home #homeGlobalPane .gm-global-welcome div{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+#home #homeGlobalPane .gm-global-welcome strong{font-size:14px;color:#f8d77f}
+#home #homeGlobalPane .gm-global-welcome small{font-size:11px;color:#c9c1ae}
+#home #homeGlobalPane .gm-global-welcome button{border:0;border-radius:22px;padding:9px 13px;background:linear-gradient(135deg,#ffe38b,#d69b2b);color:#1a1306;font-size:12px;font-weight:900;white-space:nowrap}
+#home #homeGlobalPane .gm-global-banner-slider{display:flex!important;width:100%!important;aspect-ratio:16/9!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;border-radius:15px!important;background:#090e0a!important;box-shadow:0 8px 22px #0008!important;margin:0 0 14px!important}
+#home #homeGlobalPane .gm-global-banner-slider>img{flex:0 0 100%!important;width:100%!important;height:100%!important;aspect-ratio:16/9!important;object-fit:cover!important;scroll-snap-align:start!important;border:0!important;border-radius:15px!important}
+#home #homeGlobalPane .gm-global-banner-slider .banner-placeholder{width:100%;aspect-ratio:16/9;display:grid;place-items:center;color:var(--gm-gold);background:radial-gradient(ellipse at 70% 40%,#59401b,#0a130d 62%,#050806);font-weight:800}
+#home #homeGlobalPane .gm-global-search-wrap{position:relative;margin:0 0 17px}
+#home #homeGlobalPane .gm-global-search-wrap input{width:100%;height:42px;padding:0 44px 0 14px;border:1px solid #49391d;border-radius:24px;background:#101711;color:#f4ead4;font-size:13px;box-sizing:border-box}
+#home #homeGlobalPane .gm-global-search-wrap span{position:absolute;right:15px;top:4px;font-size:27px;color:var(--gm-gold)}
+#home #homeGlobalPane .gm-global-home-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 9px}
+#home #homeGlobalPane .gm-global-home-heading h2{margin:0;color:#f1c65e;font-size:17px;font-weight:900;letter-spacing:.2px}
+#home #homeGlobalPane .gm-global-home-heading>span{font-size:10px;color:#b7a77f;white-space:nowrap}
+#home #homeGlobalPane .gm-global-home-categories{margin:0 0 16px;min-width:0}
+#home #homeGlobalPane #homeGlobalCategoryFolders .gm-global-carousel{padding:0!important}
+#home #homeGlobalPane #homeGlobalCategoryFolders .gm-global-track{gap:9px!important;padding:2px 1px 8px!important}
+#home #homeGlobalPane .gm-global-category-track>.gm-global-category-card{display:flex!important;flex:0 0 104px!important;width:104px!important;min-width:104px!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;padding:0 0 8px!important;overflow:hidden!important;border:0!important;border-radius:13px!important;background:linear-gradient(180deg,#15251b,#090e0a)!important;box-shadow:0 4px 12px #0008!important;color:#f7e8c4!important;scroll-snap-align:start!important}
+#home #homeGlobalPane .gm-global-category-image{display:block;width:100%;height:78px;overflow:hidden;background:#111a14}
+#home #homeGlobalPane .gm-global-category-image img{display:block;width:100%;height:100%;object-fit:cover!important}
+#home #homeGlobalPane .gm-global-category-track>.gm-global-category-card h3{margin:7px 5px 0!important;font-size:11px!important;line-height:1.2!important;text-align:center!important;color:#f6dfaa!important}
+#home #homeGlobalPane .gm-global-category-track>.gm-global-category-card small{margin:3px 4px 0!important;font-size:9px!important;line-height:1.1!important;text-align:center!important;color:#b7aa8b!important}
+#home #homeGlobalPane .gm-global-category-track>.gm-global-category-card.is-selected{box-shadow:0 0 0 1px #e8bd58,0 5px 15px #d79d2833!important}
+#home #homeGlobalPane .gm-global-rewards-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 19px}
+#home #homeGlobalPane .gm-global-rewards-row button{display:grid;grid-template-columns:37px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:8px;min-width:0;min-height:62px;padding:8px 9px;border:0;border-radius:12px;background:linear-gradient(135deg,#18291d,#090e0a);box-shadow:0 4px 12px #0007;text-align:left;color:#f6e8c9}
+#home #homeGlobalPane .gm-global-rewards-row button span{grid-row:1/3;grid-column:1;font-size:27px;text-align:center;color:var(--gm-gold)}
+#home #homeGlobalPane .gm-global-rewards-row button b{font-size:11px;line-height:1.15;color:#f4d17b}
+#home #homeGlobalPane .gm-global-rewards-row button small{font-size:9px;line-height:1.15;color:#c0b7a3}
+#home #homeGlobalPane .gm-global-home-products{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;overflow:visible!important}
+#home #homeGlobalPane .gm-global-products-heading{padding:0 1px 9px;border-bottom:1px solid #342817;margin-bottom:11px}
+#home #homeGlobalPane .gm-global-products-heading h2{font-size:18px!important}
+#home #homeGlobalPane .gm-global-products-heading button{border:0;background:none;color:#f1c65e;font-weight:800;font-size:12px;white-space:nowrap}
+#home #homeGlobalPane #homeGlobalAll.gm-global-home-product-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px 11px!important;width:100%!important;margin:0!important;padding:0!important;align-items:start!important}
+#home #homeGlobalPane #homeGlobalAll>.gm-global-compact-card{position:relative!important;display:flex!important;flex-direction:column!important;min-width:0!important;width:100%!important;margin:0!important;padding:0 0 8px!important;border:0!important;border-radius:13px!important;overflow:hidden!important;background:linear-gradient(180deg,#111b14,#070b08)!important;box-shadow:0 7px 17px #0009!important;color:#f7ead0!important}
+#home #homeGlobalPane .gm-global-compact-card .gm-global-card-open{display:block!important;min-width:0!important;cursor:pointer!important}
+#home #homeGlobalPane .gm-global-image-wrap{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#293b2d 0%,#101b14 60%,#070b08 100%)}
+#home #homeGlobalPane .gm-global-compact-card .main-img{display:block!important;width:100%!important;height:100%!important;aspect-ratio:1/1!important;max-height:none!important;object-fit:contain!important;padding:4px!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-sizing:border-box!important}
+#home #homeGlobalPane .gm-global-product-tag{position:absolute;left:7px;top:7px;z-index:1;padding:5px 8px;border-radius:20px;background:linear-gradient(135deg,#ffe28a,#c78a1e);color:#181006;font-size:9px;font-weight:900;line-height:1}
+#home #homeGlobalPane .gm-global-compact-card .product-info{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;min-width:0!important;padding:9px 9px 0!important;border:0!important;background:transparent!important}
+#home #homeGlobalPane .gm-global-compact-card .product-info h3{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;min-height:2.35em!important;max-height:2.35em!important;width:100%!important;margin:0!important;overflow:hidden!important;color:#f5ead4!important;font-size:12px!important;line-height:1.2!important;font-weight:700!important}
+#home #homeGlobalPane .gm-global-compact-card .price{margin:0!important;color:#f4c75e!important;font-size:16px!important;font-weight:900!important;line-height:1.15!important}
+#home #homeGlobalPane .gm-global-card-rating{display:flex!important;align-items:center!important;gap:4px!important;color:#efbd4e!important;font-size:12px!important;line-height:1.1!important}
+#home #homeGlobalPane .gm-global-card-rating small{color:#c5b99e!important;font-size:10px!important}
+#home #homeGlobalPane article.gm-global-compact-card button.gm-global-wishlist,#home #homeGlobalPane article.gm-global-compact-card button.gm-global-save-cart{display:grid!important;}
+#home #homeGlobalPane .gm-global-wishlist{position:absolute!important;top:8px!important;right:8px!important;z-index:3!important;display:grid!important;place-items:center!important;width:29px!important;height:29px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#050806c9!important;color:#fff!important;font-size:19px!important;line-height:1!important}
+#home #homeGlobalPane .gm-global-save-cart{position:absolute!important;right:8px!important;bottom:10px!important;z-index:3!important;display:grid!important;place-items:center!important;width:35px!important;height:35px!important;min-height:35px!important;padding:0!important;border:0!important;border-radius:50%!important;background:linear-gradient(145deg,#ffe38b,#d99b25)!important;color:#171006!important;box-shadow:0 3px 10px #0009!important;font-size:17px!important;line-height:1!important}
+#home #homeGlobalPane .gm-global-compact-card .product-info{padding-right:49px!important}
+#home #homeGlobalPane .gm-global-load-status{padding:10px;text-align:center;color:#b8a77f;font-size:11px}
+@media(min-width:620px){#home #homeGlobalPane .gm-global-rewards-row{grid-template-columns:repeat(4,minmax(0,1fr))}#home #homeGlobalPane .gm-global-category-track>.gm-global-category-card{flex-basis:118px!important;width:118px!important;min-width:118px!important}#home #homeGlobalPane .gm-global-category-image{height:88px}}
+@media(min-width:900px){#home #homeGlobalPane #homeGlobalAll.gm-global-home-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:22px 18px!important}#home #homeGlobalPane .gm-global-image-wrap{aspect-ratio:1/1}#home #homeGlobalPane .gm-global-compact-card .product-info h3{font-size:14px!important}}
+@media(max-width:360px){#home #homeGlobalPane .gm-global-category-track>.gm-global-category-card{flex-basis:92px!important;width:92px!important;min-width:92px!important}#home #homeGlobalPane .gm-global-category-image{height:69px}#home #homeGlobalPane #homeGlobalAll.gm-global-home-product-grid{gap:12px 8px!important}}
+</style>
+
+
+<style id="gm-global-colorful-open-storefront">
+/* Colorful Luxury visual layer — presentation only, scoped to the Global Home pane. */
+#home #homeGlobalPane.gm-global-home-redesign{
+  --gm-gold:#f2d18a;
+  color:#fff7e9!important;
+  padding:12px 12px 30px!important;
+  background:
+    radial-gradient(ellipse at 8% 7%,rgba(198,75,145,.25),transparent 34%),
+    radial-gradient(ellipse at 94% 18%,rgba(38,151,173,.24),transparent 33%),
+    radial-gradient(ellipse at 12% 48%,rgba(217,139,48,.16),transparent 32%),
+    radial-gradient(ellipse at 90% 75%,rgba(112,76,177,.22),transparent 35%),
+    linear-gradient(145deg,#101927 0%,#172333 28%,#14251f 58%,#241a30 100%)!important;
+}
+#home #homeGlobalPane .gm-global-welcome{
+  background:linear-gradient(105deg,#5b315f 0%,#244f62 34%,#205b4d 68%,#9a632c 100%)!important;
+  border:1px solid rgba(255,225,166,.38)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.24)!important;
+}
+#home #homeGlobalPane .gm-global-welcome strong{color:#fff1ca!important}
+#home #homeGlobalPane .gm-global-welcome small{color:#f5e8f1!important}
+#home #homeGlobalPane .gm-global-banner-slider{
+  aspect-ratio:16/9!important;border-radius:19px!important;
+  background:linear-gradient(120deg,#552d64,#1d6472,#a36a32)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.26)!important;
+}
+#home #homeGlobalPane .gm-global-banner-slider>img{aspect-ratio:16/9!important;object-fit:cover!important;border-radius:19px!important}
+#home #homeGlobalPane .gm-global-search-wrap input{
+  border:1px solid rgba(243,211,148,.55)!important;
+  background:linear-gradient(100deg,rgba(79,48,91,.78),rgba(29,80,91,.78),rgba(31,91,70,.78))!important;
+  color:#fff!important;box-shadow:0 5px 18px rgba(0,0,0,.18)!important;
+}
+#home #homeGlobalPane .gm-global-search-wrap input::placeholder{color:#f2e7dc!important}
+#home #homeGlobalPane .gm-global-home-heading h2{color:#ffe2a1!important;text-shadow:0 2px 12px rgba(239,174,83,.2)}
+#home #homeGlobalPane .gm-global-home-heading>span{color:#d9d5ed!important}
+#home #homeGlobalPane .gm-global-category-track>.gm-global-category-card{
+  background:linear-gradient(150deg,rgba(111,59,117,.88),rgba(35,99,111,.88),rgba(34,93,69,.9))!important;
+  border:0!important;border-radius:15px!important;box-shadow:0 7px 18px rgba(0,0,0,.2)!important;
+}
+#home #homeGlobalPane .gm-global-category-image{background:linear-gradient(135deg,#6b3e78,#247887,#a66a37)!important}
+#home #homeGlobalPane .gm-global-category-track>.gm-global-category-card h3{color:#fff1cf!important}
+#home #homeGlobalPane .gm-global-category-track>.gm-global-category-card small{color:#eee2f4!important}
+#home #homeGlobalPane .gm-global-category-track>.gm-global-category-card.is-selected{outline:2px solid #ffe09a!important;box-shadow:0 0 20px rgba(255,213,126,.35)!important}
+#home #homeGlobalPane .gm-global-rewards-lounge{
+  margin:14px 0 24px!important;padding:16px 15px 13px!important;border-radius:19px!important;
+  background:linear-gradient(110deg,rgba(111,53,111,.9),rgba(34,93,112,.92),rgba(36,111,78,.92),rgba(154,96,43,.88))!important;
+  box-shadow:0 10px 25px rgba(0,0,0,.2)!important;
+}
+#home #homeGlobalPane .gm-global-rewards-title{display:flex;align-items:center;gap:11px;margin:0 0 12px}
+#home #homeGlobalPane .gm-global-rewards-title>span{font-size:30px;color:#ffe4a0}
+#home #homeGlobalPane .gm-global-rewards-title div{display:flex;flex-direction:column;gap:3px}
+#home #homeGlobalPane .gm-global-rewards-title strong{font-size:15px;letter-spacing:.7px;color:#fff0c7}
+#home #homeGlobalPane .gm-global-rewards-title small{font-size:11px;color:#f4e6f3}
+#home #homeGlobalPane .gm-global-rewards-row{gap:9px!important;margin:0!important}
+#home #homeGlobalPane .gm-global-rewards-row button{
+  min-height:66px!important;padding:8px 10px!important;border:0!important;border-radius:11px!important;
+  background:linear-gradient(130deg,rgba(255,255,255,.17),rgba(12,24,36,.23))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.16)!important;color:#fff!important;
+}
+#home #homeGlobalPane .gm-global-rewards-row button:nth-child(1) span{color:#ffe29a!important}
+#home #homeGlobalPane .gm-global-rewards-row button:nth-child(2) span{color:#9ff0df!important}
+#home #homeGlobalPane .gm-global-rewards-row button:nth-child(3) span{color:#ffd0ed!important}
+#home #homeGlobalPane .gm-global-rewards-row button:nth-child(4) span{color:#c9d8ff!important}
+#home #homeGlobalPane .gm-global-rewards-row button b{color:#fff4d8!important}
+#home #homeGlobalPane .gm-global-rewards-row button small{color:#f0e8f5!important}
+#home #homeGlobalPane .gm-global-home-products{margin-top:7px!important}
+#home #homeGlobalPane .gm-global-products-heading{border:0!important;margin-bottom:10px!important}
+#home #homeGlobalPane .gm-global-products-heading h2{font-size:20px!important;color:#ffe3a5!important;letter-spacing:.6px}
+#home #homeGlobalPane .gm-global-products-heading small{display:block;margin-top:4px;color:#ded8ec;font-size:11px}
+#home #homeGlobalPane .gm-global-products-heading button{color:#ffe2a0!important}
+#home #homeGlobalPane .gm-global-filter-tabs{
+  display:flex;gap:8px;overflow-x:auto;padding:3px 1px 12px;margin:0 0 9px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+#home #homeGlobalPane .gm-global-filter-tabs::-webkit-scrollbar{display:none}
+#home #homeGlobalPane .gm-global-filter-tabs button{
+  flex:0 0 auto;border:1px solid rgba(255,232,190,.25);border-radius:22px;
+  padding:9px 13px;background:rgba(255,255,255,.09);color:#f8ecdc;
+  font-size:11px;font-weight:800;white-space:nowrap;
+}
+#home #homeGlobalPane .gm-global-filter-tabs button:nth-child(2){background:rgba(195,91,111,.23)}
+#home #homeGlobalPane .gm-global-filter-tabs button:nth-child(3){background:rgba(79,143,171,.25)}
+#home #homeGlobalPane .gm-global-filter-tabs button:nth-child(4){background:rgba(191,137,54,.22)}
+#home #homeGlobalPane .gm-global-filter-tabs button:nth-child(5){background:rgba(121,83,165,.25)}
+#home #homeGlobalPane .gm-global-filter-tabs button.is-active{
+  background:linear-gradient(110deg,#f5d98e,#e8ad5b,#d78ab4)!important;
+  color:#21172a!important;border-color:transparent!important;box-shadow:0 4px 15px rgba(231,183,104,.25)!important;
+}
+#home #homeGlobalPane #homeGlobalAll.gm-global-home-product-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:20px 13px!important;align-items:start!important;
+}
+#home #homeGlobalPane #homeGlobalAll>.gm-global-compact-card{
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  min-width:0!important;width:100%!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;overflow:visible!important;
+  background:transparent!important;box-shadow:none!important;color:#fff5e8!important;
+}
+#home #homeGlobalPane .gm-global-compact-card .gm-global-card-open{display:block!important;min-width:0!important;cursor:pointer!important}
+#home #homeGlobalPane .gm-global-image-wrap{
+  position:relative!important;width:100%!important;aspect-ratio:1/1!important;overflow:hidden!important;
+  border-radius:22px!important;background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.2),rgba(255,255,255,.035) 58%,transparent 76%)!important;
+}
+#home #homeGlobalPane #homeGlobalAll>.gm-global-compact-card:nth-child(5n+1) .gm-global-image-wrap{background:radial-gradient(ellipse at 50% 45%,rgba(61,190,164,.4),rgba(22,105,118,.17) 58%,transparent 78%)!important}
+#home #homeGlobalPane #homeGlobalAll>.gm-global-compact-card:nth-child(5n+2) .gm-global-image-wrap{background:radial-gradient(ellipse at 50% 45%,rgba(221,117,165,.38),rgba(117,53,108,.17) 58%,transparent 78%)!important}
+#home #homeGlobalPane #homeGlobalAll>.gm-global-compact-card:nth-child(5n+3) .gm-global-image-wrap{background:radial-gradient(ellipse at 50% 45%,rgba(94,151,224,.4),rgba(46,74,137,.17) 58%,transparent 78%)!important}
+#home #homeGlobalPane #homeGlobalAll>.gm-global-compact-card:nth-child(5n+4) .gm-global-image-wrap{background:radial-gradient(ellipse at 50% 45%,rgba(231,169,79,.4),rgba(145,83,36,.17) 58%,transparent 78%)!important}
+#home #homeGlobalPane #homeGlobalAll>.gm-global-compact-card:nth-child(5n) .gm-global-image-wrap{background:radial-gradient(ellipse at 50% 45%,rgba(159,119,218,.4),rgba(87,58,143,.17) 58%,transparent 78%)!important}
+#home #homeGlobalPane .gm-global-compact-card .main-img{
+  display:block!important;width:100%!important;height:100%!important;aspect-ratio:1/1!important;
+  object-fit:contain!important;padding:5px!important;margin:0!important;border:0!important;
+  border-radius:0!important;background:transparent!important;box-sizing:border-box!important;
+}
+#home #homeGlobalPane .gm-global-product-tag{
+  position:absolute!important;left:8px!important;top:8px!important;z-index:2!important;
+  padding:5px 8px!important;border-radius:20px!important;
+  background:linear-gradient(120deg,#ffe8a6,#efbd6c,#e6a4c4)!important;
+  color:#2a1b24!important;font-size:9px!important;font-weight:900!important;
+}
+#home #homeGlobalPane .gm-global-compact-card .product-info{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  gap:5px!important;min-width:0!important;padding:10px 2px 0!important;
+  border:0!important;background:transparent!important;
+}
+#home #homeGlobalPane .gm-global-compact-card .product-info h3{
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;
+  min-height:2.45em!important;max-height:2.45em!important;width:100%!important;margin:0!important;
+  overflow:hidden!important;color:#fff2e3!important;font-size:13px!important;line-height:1.22!important;font-weight:750!important;
+}
+#home #homeGlobalPane .gm-global-compact-card .price{margin:0!important;color:#ffe09a!important;font-size:16px!important;font-weight:900!important}
+#home #homeGlobalPane .gm-global-card-rating{color:#ffd16b!important}
+#home #homeGlobalPane .gm-global-card-rating small{color:#e4d9e8!important}
+#home #homeGlobalPane .gm-global-wishlist{
+  position:absolute!important;top:8px!important;right:8px!important;z-index:3!important;
+  display:grid!important;place-items:center!important;width:30px!important;height:30px!important;
+  padding:0!important;border:0!important;border-radius:50%!important;background:rgba(17,24,39,.72)!important;
+  color:#fff!important;font-size:19px!important;line-height:1!important;
+}
+#home #homeGlobalPane .gm-global-save-cart{
+  position:absolute!important;right:8px!important;bottom:8px!important;z-index:3!important;
+  display:grid!important;place-items:center!important;width:37px!important;height:37px!important;min-height:37px!important;
+  padding:0!important;border:0!important;border-radius:50%!important;
+  background:linear-gradient(140deg,#ffe5a0,#efb85c,#dc9fc9)!important;color:#25182a!important;
+  box-shadow:0 5px 13px rgba(0,0,0,.22)!important;font-size:17px!important;
+}
+#home #homeGlobalPane .gm-global-compact-card .product-info{padding-right:45px!important}
+#home #homeGlobalPane .gm-global-load-status{min-height:30px;padding:15px 8px!important;color:#e7d9ef!important;text-align:center;font-size:11px!important}
+@media(min-width:620px) and (max-width:999px){
+ #home #homeGlobalPane #homeGlobalAll.gm-global-home-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px 18px!important}
+}
+@media(min-width:1000px){
+ #home #homeGlobalPane #homeGlobalAll.gm-global-home-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:27px 22px!important}
+ #home #homeGlobalPane .gm-global-image-wrap{aspect-ratio:1/1!important}
+ #home #homeGlobalPane .gm-global-compact-card .product-info h3{font-size:14px!important}
+}
+@media(max-width:380px){
+ #home #homeGlobalPane .gm-global-rewards-lounge{padding:13px 11px!important}
+ #home #homeGlobalPane #homeGlobalAll.gm-global-home-product-grid{gap:17px 9px!important}
+ #home #homeGlobalPane .gm-global-compact-card .product-info h3{font-size:12px!important}
+}
+</style>
+
+
+
+<!-- GM Network: exact page + scroll position restoration -->
+<script id="gm-exact-scroll-history-fix">
+(function () {
+  'use strict';
+  if (window.__gmExactScrollHistoryFixInstalled) return;
+  window.__gmExactScrollHistoryFixInstalled = true;
+
+  // Let this app, not the browser's competing automatic restoration, control
+  // scroll positions for its in-page navigation history.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  const readY = () => Math.max(0, Number(window.scrollY || window.pageYOffset || 0));
+  const saveCurrentEntry = () => {
+    const state = history.state;
+    if (!state || !state.page) return;
+    try {
+      history.replaceState(
+        Object.assign({}, state, { scrollY: readY() }),
+        '',
+        window.location.href
+      );
+    } catch (_) {}
+  };
+
+  // Capture the outgoing page's exact position before any existing navigation
+  // code pushes a new screen into browser history.
+  const nativePushState = history.pushState.bind(history);
+  history.pushState = function (state, title, url) {
+    saveCurrentEntry();
+    return nativePushState(state, title, url);
+  };
+
+  let restoreToken = 0;
+  let userMovedDuringRestore = false;
+  const markUserMovement = () => { userMovedDuringRestore = true; };
+  window.addEventListener('touchstart', markUserMovement, { passive: true, capture: true });
+  window.addEventListener('wheel', markUserMovement, { passive: true, capture: true });
+  window.addEventListener('pointerdown', markUserMovement, { passive: true, capture: true });
+
+  function restoreExactPosition(state) {
+    const targetY = Math.max(0, Number(state && state.scrollY) || 0);
+    const token = ++restoreToken;
+    userMovedDuringRestore = false;
+
+    const apply = () => {
+      if (token !== restoreToken || userMovedDuringRestore) return;
+      window.scrollTo({ left: 0, top: targetY, behavior: 'auto' });
+    };
+
+    // Restore after the app's own popstate handlers have switched the visible
+    // page, then once more after layout has had a chance to settle.
+    requestAnimationFrame(() => {
+      apply();
+      requestAnimationFrame(apply);
+      setTimeout(apply, 80);
+      setTimeout(apply, 220);
+    });
+  }
+
+  // Register late so the app's existing popstate page renderer runs first.
+  window.addEventListener('popstate', function (event) {
+    restoreExactPosition(event.state || history.state || {});
+  });
+
+  // Keep the current entry up to date while the user scrolls, including when
+  // a page is left through controls that do not use the common tab function.
+  let saveFrame = 0;
+  window.addEventListener('scroll', function () {
+    if (saveFrame) return;
+    saveFrame = requestAnimationFrame(() => {
+      saveFrame = 0;
+      const state = history.state;
+      if (!state || !state.page) return;
+      try {
+        history.replaceState(
+          Object.assign({}, state, { scrollY: readY() }),
+          '',
+          window.location.href
+        );
+      } catch (_) {}
+    });
+  }, { passive: true });
+
+  // The current visible screen should always start at its own top on a fresh
+  // navigation; the previous screen's position has already been saved above.
+  window.addEventListener('pageshow', function () {
+    if (!history.state || !history.state.page) {
+      try {
+        history.replaceState({ page: 'home', scrollY: readY() }, '', window.location.href);
+      } catch (_) {}
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
 

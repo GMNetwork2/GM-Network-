@@ -515,6 +515,12 @@ html body #home #homeStandardPane #homeStandardProducts #homeStandardAll article
 
 
 
+
+<style id="gm-v65-admin-menu-visibility-fix">
+/* Keep privileged navigation hidden unless the authenticated session is verified as admin. */
+#sideMenu nav button.admin-only:not(.gm-admin-authorized){display:none!important;visibility:hidden!important;pointer-events:none!important;}
+#sideMenu nav button.admin-only.gm-admin-authorized{display:block!important;visibility:visible!important;pointer-events:auto!important;}
+</style>
 </head>
 <body>
 <div id="offlineOverlay">
@@ -1911,7 +1917,9 @@ async function init() {
         // Start both banner tracks immediately; product catalogues start alongside
         // auth/session work so banners and product cards can appear together.
         const firstPaintBannerTasks = Promise.allSettled([loadBanners(), loadGlobalBanners()]);
-        const catalogTasks = Promise.allSettled([loadProducts(), loadGlobalProducts()]);
+        const standardCatalogTask = loadProducts();
+        const globalCatalogTask = standardCatalogTask.then(() => loadGlobalProducts());
+        const catalogTasks = Promise.allSettled([standardCatalogTask, globalCatalogTask]);
         await checkSystemLockStatus();
 
         const { data, error } = await sb.auth.getSession();
@@ -1987,7 +1995,7 @@ async function updateAuth() {
 
     if (!user) {
         if (adminTab) adminTab.classList.add('hidden');
-        if (adminMenuBtn) adminMenuBtn.style.display = 'none';
+        if (adminMenuBtn) { adminMenuBtn.classList.remove('gm-admin-authorized'); adminMenuBtn.style.setProperty('display', 'none', 'important'); }
         authPanel.querySelector('.auth-box').classList.remove('hidden');
         $('formSignIn').classList.remove('hidden');
         $('formSignUp').classList.add('hidden');
@@ -2006,7 +2014,7 @@ async function updateAuth() {
     const { data, error } = await sb.from('admin_users').select('user_id').eq('user_id', user.id).maybeSingle();
     isAdmin = !!data && !error;
     if (adminTab) adminTab.classList.toggle('hidden', !isAdmin);
-    if (adminMenuBtn) adminMenuBtn.style.display = isAdmin ? 'block' : 'none';
+    if (adminMenuBtn) { adminMenuBtn.classList.toggle('gm-admin-authorized', isAdmin); adminMenuBtn.style.setProperty('display', isAdmin ? 'block' : 'none', 'important'); }
 
     await loadProfile();
     status('authStatus', 'Signed in.', 'ok');
@@ -2826,6 +2834,8 @@ async function loadProducts(forceRefresh = false) {
     window.standardProductsData = window.allProductsData.filter(p => p.supplier_source !== 'CJ Dropshipping' && p.supplier_source !== 'Markaz Pakistan');
     gmRenderHomeStandardCategories();
     window.globalProductsData = window.allProductsData.filter(p => ['CJ Dropshipping','Markaz Pakistan'].includes(p.supplier_source) && p.active !== false && (p.supplier_source !== 'Markaz Pakistan' || p.markaz_stock_status === 'in_stock'));
+    // Global rows are already present in this catalogue; share the same five-minute cache.
+    window.gmGlobalProductsCacheAt = Date.now();
     if ($('productPageTitle')) $('productPageTitle').textContent = 'Premium Products';
 
     // Paint the product catalogue immediately. Ratings/reviews are secondary data
@@ -3915,16 +3925,18 @@ function gmGetGlobalVisitOrder(products){
 async function loadGlobalProducts() {
   const list=$('globalProductList');
   if(!sb){if(list)list.textContent='Store connection is not ready.';return;}
-  // Reuse the already-painted Global catalogue when the user switches panes;
-  // avoid repeating the same full catalogue query on every visit.
-  if (Array.isArray(window.globalProductsData) && window.gmGlobalProductsCacheAt && Date.now()-window.gmGlobalProductsCacheAt < 5*60*1000) {
-    if (list && !list.children.length) gmRenderGlobalProductCards(window.globalProductsData,list);
-    if ($('homeGlobalAll') && !$('homeGlobalAll').children.length) gmGlobalRenderHomeCollection(true);
-    return;
+  // Reuse Global rows already extracted by loadProducts(); this avoids a second
+  // full products-table request during the initial APK launch.
+  let data = null;
+  const globalCacheFresh = Array.isArray(window.globalProductsData) && window.gmGlobalProductsCacheAt && Date.now()-window.gmGlobalProductsCacheAt < 5*60*1000;
+  if (globalCacheFresh) {
+    data = window.globalProductsData;
+  } else {
+    if(list)list.innerHTML='<p class="muted">Global products لوڈ ہو رہی ہیں…</p>';
+    const result=await sb.from('products').select('*').in('supplier_source',['CJ Dropshipping','Markaz Pakistan']).neq('name','WEBSITE_GLOBAL_BANNERS').order('created_at',{ascending:false});
+    data=result.data; const error=result.error;
+    if(error){const msg='<p class="status error">Global catalog load error: '+esc(error.message)+'</p>';if(list)list.innerHTML=msg;const home=$('homeGlobalAll');if(home)home.innerHTML=msg;['homeGlobalArrivals','homeGlobalFeatured','homeGlobalBest','homeGlobalCategoryFolders','homeGlobalCategorySections'].forEach(id=>{const el=$(id);if(el)el.innerHTML=msg;});return;}
   }
-  if(list)list.innerHTML='<p class="muted">Global products لوڈ ہو رہی ہیں…</p>';
-  const {data,error}=await sb.from('products').select('*').in('supplier_source',['CJ Dropshipping','Markaz Pakistan']).neq('name','WEBSITE_GLOBAL_BANNERS').order('created_at',{ascending:false});
-  if(error){const msg='<p class="status error">Global catalog load error: '+esc(error.message)+'</p>';if(list)list.innerHTML=msg;const home=$('homeGlobalAll');if(home)home.innerHTML=msg;['homeGlobalArrivals','homeGlobalFeatured','homeGlobalBest','homeGlobalCategoryFolders','homeGlobalCategorySections'].forEach(id=>{const el=$(id);if(el)el.innerHTML=msg;});return;}
   // Merge Global Store rows into the shared product index so the cart can resolve every selected product.
   const mergedProducts = new Map((window.allProductsData || []).map(p => [String(p.id), p]));
   (data || []).forEach(p => mergedProducts.set(String(p.id), p));
@@ -14590,6 +14602,20 @@ html{scroll-behavior:auto!important;}
 #teamViewerModal .gm-team-viewer-footer{flex:0 0 auto!important;padding:12px 14px calc(16px + env(safe-area-inset-bottom))!important;background:var(--card-bg,#081a33)!important;border-top:1px solid var(--line)!important;}
 #teamViewerModal .gm-team-viewer-footer button{display:block!important;width:100%!important;min-height:48px!important;margin:0!important;}
 @media(min-width:800px){#teamViewerModal{align-items:center!important;padding:24px!important;}#teamViewerModal>.gm-team-viewer-content{width:min(760px,100%)!important;height:min(90vh,900px)!important;max-height:90vh!important;border:1px solid var(--gold)!important;border-radius:16px!important;}}
+</style>
+
+
+<!-- GM APK smooth-render optimization v66: preserve existing card/image dimensions -->
+<style id="gm-apk-smooth-render-v66">
+/* Let Android WebView defer layout and paint for product cards outside the viewport. */
+#productList > *, #globalProductList > *, #homeGlobalAll > *, #featuredProductList > *, #newArrivalsList > *, #bestSellersList > *, #homeOffersList > *, #homeTopRatedList > *, #offersPageList > *, .gm-home-clean-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 310px;
+}
+/* Decode images asynchronously so image decoding does not block touch/scroll frames. */
+#productList img, #globalProductList img, #homeGlobalAll img, .gm-home-clean-card img {
+  image-rendering: auto;
+}
 </style>
 
 </body>

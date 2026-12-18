@@ -1054,6 +1054,93 @@ html body #home #homeStandardPane #homeStandardProducts #homeStandardAll article
   }
 }
 </style>
+<style id="gm-apk-save-button-responsive-fix-v1">
+/* APK/WebView-safe SAVE chip: preserve the red/gold design while allowing its text to wrap instead of clipping. */
+.gm-unified-product-card .gm-global-card-actions,
+.premium-product-card .gm-global-card-actions,
+#home #homeStandardPane #homeStandardAll .gm-home-clean-action-row {
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch!important;
+  justify-content:space-between!important;
+  gap:5px!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+}
+.gm-unified-product-card .gm-global-card-actions .gm-card-discount-label,
+.premium-product-card .gm-global-card-actions .gm-card-discount-label,
+#home #homeStandardPane #homeStandardAll .gm-home-clean-action-row .gm-card-discount-label {
+  display:inline-flex!important;
+  flex:1 1 0!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  min-height:27px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:4px 5px!important;
+  border:1px solid rgba(255,212,95,.82)!important;
+  border-radius:7px!important;
+  background:linear-gradient(135deg,#7f252b,#a83437)!important;
+  color:#fff0bf!important;
+  font-size:clamp(7px,1.9vw,9px)!important;
+  font-weight:950!important;
+  line-height:1.12!important;
+  text-align:center!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  text-overflow:clip!important;
+}
+.gm-unified-product-card .gm-global-card-actions .gm-global-view-button,
+.premium-product-card .gm-global-card-actions .gm-global-view-button,
+#home #homeStandardPane #homeStandardAll .gm-home-clean-action-row .gm-home-clean-view {
+  display:inline-flex!important;
+  flex:0 0 64px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:64px!important;
+  min-width:64px!important;
+  max-width:64px!important;
+  min-height:27px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:3px 4px!important;
+  border-radius:12px!important;
+  font-size:clamp(7px,1.8vw,9px)!important;
+  line-height:1.05!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  overflow-wrap:anywhere!important;
+  text-overflow:clip!important;
+}
+@media(max-width:380px){
+  .gm-unified-product-card .gm-global-card-actions,
+  .premium-product-card .gm-global-card-actions,
+  #home #homeStandardPane #homeStandardAll .gm-home-clean-action-row {gap:3px!important;}
+  .gm-unified-product-card .gm-global-card-actions .gm-global-view-button,
+  .premium-product-card .gm-global-card-actions .gm-global-view-button,
+  #home #homeStandardPane #homeStandardAll .gm-home-clean-action-row .gm-home-clean-view {
+    flex-basis:59px!important;width:59px!important;min-width:59px!important;max-width:59px!important;
+    font-size:7px!important;
+  }
+  .gm-unified-product-card .gm-global-card-actions .gm-card-discount-label,
+  .premium-product-card .gm-global-card-actions .gm-card-discount-label,
+  #home #homeStandardPane #homeStandardAll .gm-home-clean-action-row .gm-card-discount-label {
+    font-size:7px!important;padding:3px 4px!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div id="offlineOverlay">

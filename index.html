@@ -1010,6 +1010,50 @@ html body #home #homeStandardPane #homeStandardProducts #homeStandardAll article
 #gmCheckoutAddressChoice .gm-address-choice-btn:active {transform:none!important;filter:brightness(1.06)!important;}
 #gmCheckoutAddressChoice .gm-address-choice-btn:focus-visible {outline:2px solid #ffd45f!important;outline-offset:2px!important;}
 </style>
+
+<style id="gm-home-save-label-professional-wrap-v1">
+/* Home Product only: keep the existing SAVE action and its discount text intact,
+   but let long labels wrap cleanly instead of clipping on narrow cards. */
+#home #homeStandardPane #homeStandardAll .gm-home-clean-action-row{
+  overflow:visible!important;
+  align-items:stretch!important;
+  gap:5px!important;
+}
+#home #homeStandardPane #homeStandardAll .gm-home-clean-action-row .gm-card-discount-label{
+  display:inline-flex!important;
+  flex:1 1 0!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:27px!important;
+  box-sizing:border-box!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0!important;
+  padding:3px 5px!important;
+  border:1px solid rgba(255,212,95,.8)!important;
+  border-radius:7px!important;
+  background:linear-gradient(135deg,#7f252b 0%,#a83437 100%)!important;
+  color:#fff0bf!important;
+  font-size:clamp(7px,1.9vw,9px)!important;
+  font-weight:950!important;
+  line-height:1.15!important;
+  letter-spacing:0!important;
+  text-align:center!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+@media(max-width:380px){
+  #home #homeStandardPane #homeStandardAll .gm-home-clean-action-row{gap:4px!important;}
+  #home #homeStandardPane #homeStandardAll .gm-home-clean-action-row .gm-card-discount-label{
+    min-height:28px!important;padding:3px 4px!important;font-size:7px!important;
+  }
+}
+</style>
 </head>
 <body>
 <div id="offlineOverlay">
@@ -1125,10 +1169,10 @@ html body #home #homeStandardPane #homeStandardProducts #homeStandardAll article
 <section class="home-section">
 <div class="home-section-head"><div><h2>Explore Our Collections</h2><p>Discover a style for every moment.</p></div><button class="home-link" onclick="tab('products')">Shop all</button></div>
 <div class="home-promo-grid">
-<a class="home-promo-card" href="#" onclick="openCategory('Perfumes');return false;"><img alt="Perfume collection" loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=85&amp;w=700&amp;auto=format&amp;fit=crop"/><span><small>Signature scents</small>Perfumes</span></a>
-<a class="home-promo-card" href="#" onclick="openCategory('Watches');return false;"><img alt="Watches collection" loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=85&amp;w=700&amp;auto=format&amp;fit=crop"/><span><small>Timeless detail</small>Watches</span></a>
-<a class="home-promo-card" href="#" onclick="openCategory('Wallets');return false;"><img alt="Wallet collection" loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1627123424574-724758594e93?q=85&amp;w=700&amp;auto=format&amp;fit=crop"/><span><small>Everyday essentials</small>Wallets</span></a>
-<a class="home-promo-card" href="#" onclick="openCategory('Accessories');return false;"><img alt="Accessories collection" loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=85&amp;w=700&amp;auto=format&amp;fit=crop"/><span><small>Finishing touches</small>Accessories</span></a>
+<a class="home-promo-card" href="#" onclick="openCategory('Perfumes');return false;"><img alt="Perfume collection" loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=85&amp;w=700&amp;auto=format&amp;fit=crop"/ decoding="async"><span><small>Signature scents</small>Perfumes</span></a>
+<a class="home-promo-card" href="#" onclick="openCategory('Watches');return false;"><img alt="Watches collection" loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=85&amp;w=700&amp;auto=format&amp;fit=crop"/ decoding="async"><span><small>Timeless detail</small>Watches</span></a>
+<a class="home-promo-card" href="#" onclick="openCategory('Wallets');return false;"><img alt="Wallet collection" loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1627123424574-724758594e93?q=85&amp;w=700&amp;auto=format&amp;fit=crop"/ decoding="async"><span><small>Everyday essentials</small>Wallets</span></a>
+<a class="home-promo-card" href="#" onclick="openCategory('Accessories');return false;"><img alt="Accessories collection" loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=85&amp;w=700&amp;auto=format&amp;fit=crop"/ decoding="async"><span><small>Finishing touches</small>Accessories</span></a>
 </div>
 </section>
 <!-- Featured Products -->
@@ -1142,7 +1186,7 @@ html body #home #homeStandardPane #homeStandardProducts #homeStandardAll article
 </section>
 <!-- Brand Story Section -->
 <div class="brand-story">
-<img alt="GM Network product craftsmanship" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?q=80&amp;w=1000&amp;auto=format&amp;fit=crop"/>
+<img alt="GM Network product craftsmanship" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" loading="lazy" decoding="async"/>
 <div class="brand-story-content">
 <h2>The Art of Elegance</h2>
 <p>GM Network brings together a growing selection of perfumes, attars, watches, wallets and everyday accessories. Explore product photos, descriptions and prices, then place your order through our member-friendly shopping experience.</p>
@@ -1229,10 +1273,10 @@ html body #home #homeStandardPane #homeStandardProducts #homeStandardAll article
 <h2 class="section-title" style="justify-content: center;">The GM Network Edit</h2>
 <p class="muted" style="font-size: 13px;">A closer look at the collections</p>
 <div class="insta-grid">
-<img alt="Instagram Post 1" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&amp;w=500&amp;auto=format&amp;fit=crop"/>
-<img alt="Instagram Post 2" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&amp;w=500&amp;auto=format&amp;fit=crop"/>
-<img alt="Instagram Post 3" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&amp;w=500&amp;auto=format&amp;fit=crop"/>
-<img alt="Instagram Post 4" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&amp;w=500&amp;auto=format&amp;fit=crop"/>
+<img alt="Instagram Post 1" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&amp;w=500&amp;auto=format&amp;fit=crop" loading="lazy" decoding="async"/>
+<img alt="Instagram Post 2" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&amp;w=500&amp;auto=format&amp;fit=crop" loading="lazy" decoding="async"/>
+<img alt="Instagram Post 3" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&amp;w=500&amp;auto=format&amp;fit=crop" loading="lazy" decoding="async"/>
+<img alt="Instagram Post 4" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&amp;w=500&amp;auto=format&amp;fit=crop" loading="lazy" decoding="async"/>
 </div>
 </div>
 <!-- Customer reviews: only real Admin-approved reviews are displayed. -->
@@ -1244,8 +1288,8 @@ html body #home #homeStandardPane #homeStandardProducts #homeStandardAll article
 <section class="home-section">
 <div class="home-section-head"><div><h2>Your VIP Member Space</h2><p>Shopping and member tools connected in one account.</p></div></div>
 <div class="home-promo-grid">
-<a class="home-promo-card" href="#" onclick="tab('dashboard');return false;"><img alt="Member dashboard preview" loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=85&amp;w=700&amp;auto=format&amp;fit=crop"/><span><small>Personal overview</small>VIP Dashboard</span></a>
-<a class="home-promo-card" href="#" onclick="tab('my-wallet');return false;"><img alt="Wallet preview" loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?q=85&amp;w=700&amp;auto=format&amp;fit=crop"/><span><small>Account activity</small>Wallet &amp; History</span></a>
+<a class="home-promo-card" href="#" onclick="tab('dashboard');return false;"><img alt="Member dashboard preview" loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=85&amp;w=700&amp;auto=format&amp;fit=crop"/ decoding="async"><span><small>Personal overview</small>VIP Dashboard</span></a>
+<a class="home-promo-card" href="#" onclick="tab('my-wallet');return false;"><img alt="Wallet preview" loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?q=85&amp;w=700&amp;auto=format&amp;fit=crop"/ decoding="async"><span><small>Account activity</small>Wallet &amp; History</span></a>
 </div>
 </section>
 <!-- Storefront FAQ -->
@@ -1679,14 +1723,16 @@ html body #home #homeStandardPane #homeStandardProducts #homeStandardAll article
 <h3 style="margin-top:16px;color:var(--gold);">Bulk Price Control — Home Products</h3>
 <p class="muted">صرف Home Products کی اصل Import/فکس قیمت پر مجموعی فیصد لاگو ہوگا۔</p>
 <div class="panel" style="padding:12px;">
-<label for="gmHomeBulkMode">عمل منتخب کریں</label><select id="gmHomeBulkMode"><option value="increase">قیمت بڑھائیں (+)</option><option value="decrease">قیمت کم کریں (−)</option><option value="reset">اصل قیمت پر واپس کریں (0%)</option></select>
+<label for="gmHomeBulkCategory">کیٹیگری منتخب کریں</label><select id="gmHomeBulkCategory"><option value="">تمام کیٹیگریز</option></select><small class="muted" id="gmHomeBulkCategoryStatus">کیٹیگریز لوڈ ہو رہی ہیں…</small>
+<label for="gmHomeBulkMode">عمل منتخب کریں</label><select id="gmHomeBulkMode"><option value="increase">قیمت بڑھائیں (+)</option><option value="decrease">قیمت کم کریں (−)</option><option value="reset">اصل قیمت پر واپس کریں (0%)</option><option value="savebase">موجودہ قیمت کو نئی اصل قیمت کے طور پر محفوظ کریں</option></select>
 <label for="gmHomeBulkPercent">فیصد (مثلاً 10 یا 2)</label><input id="gmHomeBulkPercent" type="number" min="0" max="500" step="0.01" value="10"/>
 <button class="primary" type="button" onclick="gmPreviewBulkPrice('home')">Preview Home Prices</button><div class="status" id="gmHomeBulkPreview" aria-live="polite"></div>
 </div>
 <h3 style="margin-top:20px;color:var(--gold);">Bulk Price Control — Global Products</h3>
 <p class="muted">صرف CJ اور Markaz Global Products کی اصل Import/فکس قیمت پر مجموعی فیصد لاگو ہوگا۔</p>
 <div class="panel" style="padding:12px;">
-<label for="gmGlobalBulkMode">عمل منتخب کریں</label><select id="gmGlobalBulkMode"><option value="increase">قیمت بڑھائیں (+)</option><option value="decrease">قیمت کم کریں (−)</option><option value="reset">اصل قیمت پر واپس کریں (0%)</option></select>
+<label for="gmGlobalBulkCategory">کیٹیگری منتخب کریں</label><select id="gmGlobalBulkCategory"><option value="">تمام کیٹیگریز</option></select><small class="muted" id="gmGlobalBulkCategoryStatus">کیٹیگریز لوڈ ہو رہی ہیں…</small>
+<label for="gmGlobalBulkMode">عمل منتخب کریں</label><select id="gmGlobalBulkMode"><option value="increase">قیمت بڑھائیں (+)</option><option value="decrease">قیمت کم کریں (−)</option><option value="reset">اصل محفوظ قیمت پر واپس کریں (0%)</option><option value="savebase">موجودہ قیمت کو نئی اصل قیمت کے طور پر محفوظ کریں</option></select>
 <label for="gmGlobalBulkPercent">فیصد (مثلاً 10 یا 2)</label><input id="gmGlobalBulkPercent" type="number" min="0" max="500" step="0.01" value="10"/>
 <button class="primary" type="button" onclick="gmPreviewBulkPrice('global')">Preview Global Prices</button><div class="status" id="gmGlobalBulkPreview" aria-live="polite"></div>
 </div>
@@ -1902,7 +1948,7 @@ html body #home #homeStandardPane #homeStandardProducts #homeStandardAll article
 </div>
 <div class="modal hidden" id="orderModal"><div class="modal-content" id="orderFormContent"><h2>Place Order</h2><p class="muted" id="orderProductName"></p><label>Full Name</label><input autocomplete="name" id="orderName" placeholder="Your name"/><label>Phone Number</label><input autocomplete="tel" id="orderPhone" placeholder="+92 300 1234567" type="tel"/><label>Shipping Address</label><textarea autocomplete="street-address" id="orderAddress" placeholder="House, street, city" rows="2"></textarea><button class="primary" onclick="submitOrder()">Confirm Order</button><button class="secondary" onclick="closeModal()" style="margin-top:10px;width:100%;">Cancel</button><div class="status hidden" id="orderStatus"></div></div><div class="modal-content hidden" id="paymentContent" style="text-align:center;"><h2 style="color:var(--g);">Order Placed!</h2><p>Order total: <b id="payAmount"></b></p><div class="payment-choice"><b>Scan QR Code to Pay</b><p class="pay-note">Open your Easypaisa, JazzCash, or Bank app and scan this QR code to send the exact amount. After payment, send the screenshot on WhatsApp.</p><div class="qr-container"><img alt="Easypaisa QR Code" class="qr-img" onerror="this.src='https://placehold.co/200x200?text=QR+Code'" referrerpolicy="no-referrer" src="qr.png"/><p class="muted" style="margin:5px 0 0;">Scan to pay MUHAMMAD HAMID</p></div><p class="pay-note">If the QR code does not work, click the button below to contact us on WhatsApp for account details.</p><a class="pay-btn" href="#" id="whatsappBtn" rel="noopener" style="background:#00bce8;" target="_blank">Contact on WhatsApp</a></div><div class="payment-choice" style="margin-top:15px; border-color: var(--gold);"><b>Upload Payment Proof</b><p class="pay-note">After making the payment, please take a screenshot and upload it here to confirm your order.</p><label style="display:block;text-align:left;margin:10px 0 5px;">Payment Method</label><select id="gmPaymentMethod" style="width:100%;margin-bottom:8px;"><option value="easypaisa">Easypaisa</option><option value="jazzcash">JazzCash</option><option value="bank_transfer">Bank Transfer</option></select><label style="display:block;text-align:left;margin:8px 0 5px;">Transaction ID / Reference</label><input autocomplete="off" id="gmPaymentTxnId" maxlength="120" placeholder="Enter transaction ID" style="width:100%;margin-bottom:8px;" type="text"/><label style="display:block;text-align:left;margin:8px 0 5px;">Paid Amount (PKR)</label><input id="gmPaymentAmount" min="1" placeholder="Amount paid in PKR" step="0.01" style="width:100%;margin-bottom:8px;" type="number"/><label style="display:block;text-align:left;margin:8px 0 5px;">Payment Date &amp; Time</label><input id="gmPaymentPaidAt" style="width:100%;margin-bottom:10px;" type="datetime-local"/><input accept="image/*" id="paymentScreenshot" style="margin-bottom:10px;" type="file"/><button class="primary" onclick="uploadPaymentProof()">Submit Payment Proof</button><div class="status hidden" id="uploadStatus"></div></div><button class="secondary" onclick="closeModal()" style="margin-top:12px;width:100%;">Close</button></div></div>
 <div class="modal hidden" id="withdrawModal"><div class="modal-content"><h2>Withdraw Earnings</h2><p class="muted">Enter your Bank / Easypaisa / JazzCash details.</p><label>Amount to withdraw (USD)</label><input id="wdAmount" min="10" placeholder="Minimum 10" type="number"/><label>Account details</label><textarea id="wdAccount" placeholder="Bank / account title / IBAN or wallet number" rows="3"></textarea><button class="primary" onclick="submitWithdraw()">Submit Request</button><button class="secondary" onclick="$('withdrawModal').classList.add('hidden')" style="margin-top:10px;width:100%;">Cancel</button><div class="status hidden" id="wdStatus"></div></div></div>
-<div class="modal hidden" id="editProductModal"><div class="modal-content"><h2>Edit Product</h2><input id="editProductId" type="hidden"/><label>Product name</label><input id="editProductName"/><label>Product category</label><select class="category-select" id="editProductCategory"><option value="">Select category</option><option>Perfumes</option><option>Attars</option><option>Watches</option><option>Wallets</option><option>Accessories</option><option>Premium</option><option>Bags</option><option>Shoes</option><option>Jewelry</option><option>Electronics</option><option>Other</option></select><label>Show this product in (select any number)</label><div class="placement-options"><label><input id="editShowFeatured" type="checkbox"/> Featured Products</label><label><input id="editShowArrivals" type="checkbox"/> New Arrivals</label><label><input id="editShowPremium" type="checkbox"/> Premium Collection</label><label><input id="editShowBestSellers" type="checkbox"/> Best Sellers</label></div><div id="editCodSettingWrap" style="margin:12px 0;padding:12px;border:1px solid #b98b3c;border-radius:10px;background:#0a2342;"><label style="display:flex;align-items:center;gap:9px;color:#f0d18a;font-weight:700;"><input id="editProductCodEnabled" style="width:auto;accent-color:#e5b853;" type="checkbox"/> Enable Cash on Delivery for this product</label><small style="display:block;color:#b6bec5;margin-top:5px;">CJ Dropshipping / Markaz Pakistan only. Turn ON only when this exact product supports Cash on Delivery. Default is OFF.</small></div><label>Price Currency</label><select id="editPriceCurrency" onchange="gmToggleEditPriceCurrency()"><option value="USD">USD ($)</option><option value="PKR">Pakistani Rupees (PKR)</option></select><div id="editUsdPriceWrap"><label>Price (USD)</label><input id="editProductPrice" min="1" step="0.01" type="number"/></div><div id="editRegularPkrWrap" style="display:none"><label>Price (PKR)</label><input id="editProductPricePkr" min="1" step="1" type="number"/><small class="muted">یہ پاکستانی قیمت فکس رہے گی؛ USD قیمت موجودہ GM Network ایکسچینج ریٹ سے بنے گی۔</small></div><div id="editSupplierCostWrap" style="display:none;margin:10px 0;padding:10px;border:1px solid #b98b3c;border-radius:10px;"><label id="editSupplierCostLabel">Supplier Cost (USD)</label><input id="editSupplierCost" min="0" step="0.01" type="number"/><small class="muted" id="editSupplierMargin">Estimated gross margin: —</small><small class="muted" id="editSupplierOriginalLink" style="display:block;margin-top:6px;"></small></div><div id="editMarkazPkrWrap" style="display:none;margin:10px 0;padding:10px;border:1px solid #b98b3c;border-radius:10px;"><label>Markaz Original Cost (PKR)</label><input id="editMarkazCostPkr" min="0" step="1" type="number"/><label>GM Network Selling Price (PKR)</label><input id="editMarkazSellPkr" min="1" step="1" type="number"/><small class="muted" id="editMarkazPkrMargin">منافع: —</small><small class="muted">PKR قیمت اصل رہے گی؛ USD قیمت موجودہ ایکسچینج ریٹ سے خودکار بنے گی۔</small></div><label>Discount % (0 for no discount)</label><input id="editProductDiscount" max="90" min="0" type="number" value="0"/><label>Description</label><textarea id="editProductDescription" rows="3"></textarea><label>Starting Rating</label><input id="editProductBaseRating" max="5" min="0" step="0.1" type="number"/><label>Starting Reviews Count</label><input id="editProductBaseReviewsCount" min="0" type="number"/><label>Sales commission (%)</label><input id="editProductRate" max="50" min="0" type="number"/><label>Current product images (remove any image you do not want to keep)</label><div class="gm-image-manager-grid" id="gmEditProductExistingImages"></div><label>Add more product images (optional)</label><input accept="image/*" id="editProductImages" multiple="" type="file"/><button class="primary" onclick="saveProductEdit()">Save Changes</button><button class="secondary" onclick="$('editProductModal').classList.add('hidden')" style="margin-top:10px;width:100%;">Cancel</button><div class="status hidden" id="editProductStatus"></div></div></div>
+<div class="modal hidden" id="editProductModal"><div class="modal-content"><h2>Edit Product</h2><input id="editProductId" type="hidden"/><label>Product name</label><input id="editProductName"/><label>Product category</label><select class="category-select" id="editProductCategory"><option value="">Select category</option><option>Perfumes</option><option>Attars</option><option>Watches</option><option>Wallets</option><option>Accessories</option><option>Premium</option><option>Bags</option><option>Shoes</option><option>Jewelry</option><option>Electronics</option><option>Other</option></select><label>Show this product in (select any number)</label><div class="placement-options"><label><input id="editShowFeatured" type="checkbox"/> Featured Products</label><label><input id="editShowArrivals" type="checkbox"/> New Arrivals</label><label><input id="editShowPremium" type="checkbox"/> Premium Collection</label><label><input id="editShowBestSellers" type="checkbox"/> Best Sellers</label></div><div id="editCodSettingWrap" style="margin:12px 0;padding:12px;border:1px solid #b98b3c;border-radius:10px;background:#0a2342;"><label style="display:flex;align-items:center;gap:9px;color:#f0d18a;font-weight:700;"><input id="editProductCodEnabled" style="width:auto;accent-color:#e5b853;" type="checkbox"/> Enable Cash on Delivery for this product</label><small style="display:block;color:#b6bec5;margin-top:5px;">CJ Dropshipping / Markaz Pakistan only. Turn ON only when this exact product supports Cash on Delivery. Default is OFF.</small></div><label>Price Currency</label><select id="editPriceCurrency" onchange="gmToggleEditPriceCurrency()"><option value="USD">USD ($)</option><option value="PKR">Pakistani Rupees (PKR)</option></select><div id="editUsdPriceWrap"><label>Price (USD)</label><input id="editProductPrice" min="1" step="0.01" type="number"/></div><div id="editRegularPkrWrap" style="display:none"><label>Price (PKR)</label><input id="editProductPricePkr" min="1" step="1" type="number"/><small class="muted">یہ پاکستانی قیمت فکس رہے گی؛ USD قیمت موجودہ GM Network ایکسچینج ریٹ سے بنے گی۔</small></div><div id="editSupplierCostWrap" style="display:none;margin:10px 0;padding:10px;border:1px solid #b98b3c;border-radius:10px;"><label id="editSupplierCostLabel">Supplier Cost (USD)</label><input id="editSupplierCost" min="0" step="0.01" type="number"/><small class="muted" id="editSupplierMargin">Estimated gross margin: —</small></div><div id="editMarkazPkrWrap" style="display:none;margin:10px 0;padding:10px;border:1px solid #b98b3c;border-radius:10px;"><label>Markaz Original Cost (PKR)</label><input id="editMarkazCostPkr" min="0" step="1" type="number"/><label>GM Network Selling Price (PKR)</label><input id="editMarkazSellPkr" min="1" step="1" type="number"/><small class="muted" id="editMarkazPkrMargin">منافع: —</small><small class="muted">PKR قیمت اصل رہے گی؛ USD قیمت موجودہ ایکسچینج ریٹ سے خودکار بنے گی۔</small><small class="muted" id="editSupplierOriginalLink" style="display:block;margin-top:10px;"></small></div><label>Discount % (0 for no discount)</label><input id="editProductDiscount" max="90" min="0" type="number" value="0"/><label>Description</label><textarea id="editProductDescription" rows="3"></textarea><label>Starting Rating</label><input id="editProductBaseRating" max="5" min="0" step="0.1" type="number"/><label>Starting Reviews Count</label><input id="editProductBaseReviewsCount" min="0" type="number"/><label>Sales commission (%)</label><input id="editProductRate" max="50" min="0" type="number"/><label>Current product images (remove any image you do not want to keep)</label><div class="gm-image-manager-grid" id="gmEditProductExistingImages"></div><label>Add more product images (optional)</label><input accept="image/*" id="editProductImages" multiple="" type="file"/><button class="primary" onclick="saveProductEdit()">Save Changes</button><button class="secondary" onclick="$('editProductModal').classList.add('hidden')" style="margin-top:10px;width:100%;">Cancel</button><div class="status hidden" id="editProductStatus"></div></div></div>
 <div aria-label="Product image viewer" aria-modal="true" class="image-lightbox hidden" id="imageLightbox" onclick="if(event.target===this)closeImageLightbox()" role="dialog"><button aria-label="Close image" class="close-lightbox" onclick="closeImageLightbox()" type="button">×</button><img alt="Full-size product" id="lightboxImage" referrerpolicy="no-referrer" src=""/><div class="lightbox-counter" id="lightboxCounter"></div><div aria-label="Product image thumbnails" class="lightbox-thumbs" id="lightboxThumbs"></div></div>
 <div class="modal hidden" id="orderDetailModal"><div class="modal-content"><h2>Order Details</h2><div id="orderProductImageContainer" style="text-align:center; margin-bottom:10px;"></div><div class="item"><span>Order</span><b id="orderDetailName"></b></div><div class="item"><span>Member ID</span><b id="orderDetailMemberCode">Loading…</b></div><div class="item"><span>Account UUID</span><b id="orderDetailUserId">—</b></div><div class="item"><span>Phone</span><b id="orderDetailPhone"></b></div><div class="item"><span>Payment Method</span><b class="gm-payment-method-value" id="orderDetailPaymentMethod">—</b></div><div class="item"><span>Address</span><b id="orderDetailAddress"></b></div><div class="item"><span>Amount</span><b id="orderDetailPrice"></b></div><div class="item"><span>Status</span><b id="orderDetailStatus"></b></div><div id="paymentProofBox"></div><div id="cjOrderSupplierBox"></div><div id="orderActionButtons"></div><button class="secondary" onclick="closeOrderDetailModal()" style="margin-top:10px;width:100%;" type="button">Close</button></div></div>
 <!-- Product View Page (Full Screen) -->
@@ -2257,6 +2303,48 @@ async function refreshGmExchangeRates(force=false) {
 }
 loadCachedGmExchangeRates();
 
+// Re-render only the already-loaded Global Product cards when the display currency changes.
+// This is display-only: it does not fetch data, alter product records, or touch order/accounting values.
+function gmRefreshGlobalCurrencyCards() {
+    const products = window.globalProductsData;
+    if (!Array.isArray(products)) return;
+
+    const homeTarget = $('homeGlobalAll');
+    if (homeTarget && typeof gmGlobalRenderHomeCollection === 'function') {
+        const query = String($('homeGlobalSearch')?.value || '').trim().toLowerCase();
+        let rows = typeof gmGlobalApplyPlacement === 'function'
+            ? gmGlobalApplyPlacement(typeof gmGlobalGetBaseProducts === 'function' ? gmGlobalGetBaseProducts() : products)
+            : products;
+        if (query) rows = rows.filter(p => [p.name, p.category, p.category_folder, p.description]
+            .some(v => String(v || '').toLowerCase().includes(query)));
+        window.gmGlobalFilteredProducts = rows;
+        const visibleCount = Math.min(rows.length, Math.max(24, Number(window.gmGlobalVisibleCount) || 24));
+        window.gmGlobalVisibleCount = visibleCount;
+        gmRenderGlobalProductCards(rows.slice(0, visibleCount), homeTarget);
+        const statusEl = $('homeGlobalLoadStatus');
+        if (statusEl) statusEl.textContent = visibleCount < rows.length
+            ? `Showing ${visibleCount} of ${rows.length} products · Scroll for more`
+            : `${rows.length} products in this collection`;
+    }
+
+    const globalList = $('globalProductList');
+    if (globalList) gmRenderGlobalProductCards(products, globalList);
+
+    // Refresh the existing Global product sliders without reloading their data.
+    const active = products.filter(p => p && p.active !== false);
+    const sliderSpecs = [
+        ['globalArrivalsList', active.filter(p => p.show_in_new_arrivals === true)],
+        ['globalPageFeatured', active.filter(p => p.show_in_featured === true)],
+        ['globalPageBest', active.filter(p => p.show_in_best_sellers === true)],
+        ['homeGlobalArrivals', active.filter(p => p.show_in_new_arrivals === true)],
+        ['homeGlobalFeatured', active.filter(p => p.show_in_featured === true)],
+        ['homeGlobalBest', active.filter(p => p.show_in_best_sellers === true)]
+    ];
+    sliderSpecs.forEach(([mount, rows]) => {
+        if ($(mount)) gmRenderGlobalSlider(mount, rows.slice(0, 10), mount + '-currency-track');
+    });
+}
+
 function setDisplayCurrency(currency) {
     const allowed = Object.keys(DISPLAY_CURRENCY_RATES);
     selectedDisplayCurrency = allowed.includes(String(currency || '').toUpperCase())
@@ -2266,10 +2354,16 @@ function setDisplayCurrency(currency) {
     if (selector && selector.value !== selectedDisplayCurrency) selector.value = selectedDisplayCurrency;
     // Refresh visible amounts only; no database or accounting values are updated.
     if (typeof loadProducts === 'function') loadProducts();
+    // Global Products use their own cached card renderer; refresh those cards too.
+    if (typeof gmRefreshGlobalCurrencyCards === 'function') gmRefreshGlobalCurrencyCards();
     if (user && typeof loadProfile === 'function') loadProfile();
     if (user && typeof loadMyAccountPage === 'function') loadMyAccountPage();
     if (user && typeof loadWallet === 'function') loadWallet();
     if (typeof loadAdmin === 'function' && isAdmin) loadAdmin();
+    // Refresh the visible cart so its display-only prices use the newly selected currency.
+    if (typeof window.renderCart === 'function' && !document.getElementById('cart')?.classList.contains('hidden')) {
+        window.renderCart();
+    }
 }
 
 function initializeDisplayCurrency() {
@@ -4777,7 +4871,7 @@ function gmRenderMarkazAdminProducts(){
     const gallery=Array.isArray(p.images)?p.images.filter(Boolean):[];
     const img=p.image_url||gallery[0]||'https://placehold.co/600x600/0a1f15/e5b853?text=GM+NETWORK';
     const stock=p.markaz_stock_status||'unknown';
-    return `<article class="gm-markaz-admin-card"><img referrerpolicy="no-referrer" class="gm-markaz-admin-photo" src="${markazEscape(img)}" alt="${markazEscape(p.name)}" loading="lazy" decoding="async"><div class="gm-markaz-admin-body"><b class="gm-markaz-admin-name" title="${markazEscape(p.name)}">${markazEscape(gmCustomerText(p.name)||'Markaz Product')}</b><div class="gm-markaz-admin-meta">Category: ${markazEscape(categoryOf(p))}</div><div class="gm-markaz-admin-meta">SKU: ${markazEscape(p.markaz_product_sku||'—')} · ${gallery.length|| (p.image_url?1:0)} image(s)</div><div class="gm-markaz-admin-meta">Cost PKR ${Number(p.markaz_cost_pkr||0).toLocaleString('en-PK')} · Sell PKR ${Number(p.price_pkr||0).toLocaleString('en-PK')}</div><div class="gm-markaz-admin-status">${markazEscape(stock.replaceAll('_',' ').toUpperCase())} · ${p.active?'PUBLISHED':'UNPUBLISHED'}</div><div class="gm-markaz-admin-status" style="color:${p.cod_enabled===true?'#8fdcf5':'#f0d18a'};font-weight:800;">🚚 CASH ON DELIVERY: ${p.cod_enabled===true?'ON':'OFF'}</div><div class="gm-markaz-actions"><button class="secondary small-btn" style="border-color:${p.cod_enabled===true?'#1677b8':'#b98b3c'};color:${p.cod_enabled===true?'#8fdcf5':'#f0d18a'};" onclick="toggleProductCod('${markazEscape(p.id)}',${p.cod_enabled===true?'true':'false'})">🚚 COD ${p.cod_enabled===true?'ON':'OFF'} — ${p.cod_enabled===true?'Turn OFF':'Turn ON'}</button><button class="secondary small-btn" onclick="refreshMarkazProductDetails('${markazEscape(p.id)}')">Refresh Gallery</button><button class="secondary small-btn" onclick="setMarkazStock('${markazEscape(p.id)}','in_stock')">In Stock</button><button class="secondary small-btn" onclick="setMarkazStock('${markazEscape(p.id)}','out_of_stock')">Out of Stock</button><button class="secondary small-btn" onclick="setMarkazPublish('${markazEscape(p.id)}',${p.markaz_admin_enabled===false?'false':'true'})">${p.markaz_admin_enabled===false?'Publish':'Unpublish'}</button><button class="secondary small-btn" onclick="toggleHomeSectionProduct('${markazEscape(p.id)}','show_in_new_arrivals','New Arrivals')">${p.show_in_new_arrivals?'Remove Arrival':'New Arrival'}</button><button class="secondary small-btn" onclick="toggleHomeSectionProduct('${markazEscape(p.id)}','show_in_featured','Featured')">${p.show_in_featured?'Remove Featured':'Featured'}</button><button class="secondary small-btn" onclick="togglePremiumProduct('${markazEscape(p.id)}')">${p.show_in_premium?'Remove Special':'Special'}</button><button class="secondary small-btn gm-markaz-delete" onclick="deleteProduct('${markazEscape(p.id)}')">Delete</button></div></div></article>`;
+    return `<article class="gm-markaz-admin-card"><img referrerpolicy="no-referrer" class="gm-markaz-admin-photo" src="${markazEscape(img)}" alt="${markazEscape(p.name)}" loading="lazy" decoding="async"><div class="gm-markaz-admin-body"><b class="gm-markaz-admin-name" title="${markazEscape(p.name)}">${markazEscape(gmCustomerText(p.name)||'Markaz Product')}</b><div class="gm-markaz-admin-meta">Category: ${markazEscape(categoryOf(p))}</div><div class="gm-markaz-admin-meta">SKU: ${markazEscape(p.markaz_product_sku||'—')} · ${gallery.length|| (p.image_url?1:0)} image(s) <button type="button" class="secondary small-btn" style="display:inline-flex;align-items:center;margin-left:7px;padding:4px 10px;font-size:11px;" onclick="editProduct('${markazEscape(p.id)}')">✎ Edit</button></div><div class="gm-markaz-admin-meta">Cost PKR ${Number(p.markaz_cost_pkr||0).toLocaleString('en-PK')} · Sell PKR ${Number(p.price_pkr||0).toLocaleString('en-PK')}</div><div class="gm-markaz-admin-status">${markazEscape(stock.replaceAll('_',' ').toUpperCase())} · ${p.active?'PUBLISHED':'UNPUBLISHED'}</div><div class="gm-markaz-admin-status" style="color:${p.cod_enabled===true?'#8fdcf5':'#f0d18a'};font-weight:800;">🚚 CASH ON DELIVERY: ${p.cod_enabled===true?'ON':'OFF'}</div><div class="gm-markaz-actions"><button class="secondary small-btn" style="border-color:${p.cod_enabled===true?'#1677b8':'#b98b3c'};color:${p.cod_enabled===true?'#8fdcf5':'#f0d18a'};" onclick="toggleProductCod('${markazEscape(p.id)}',${p.cod_enabled===true?'true':'false'})">🚚 COD ${p.cod_enabled===true?'ON':'OFF'} — ${p.cod_enabled===true?'Turn OFF':'Turn ON'}</button><button class="secondary small-btn" onclick="refreshMarkazProductDetails('${markazEscape(p.id)}')">Refresh Gallery</button><button class="secondary small-btn" onclick="setMarkazStock('${markazEscape(p.id)}','in_stock')">In Stock</button><button class="secondary small-btn" onclick="setMarkazStock('${markazEscape(p.id)}','out_of_stock')">Out of Stock</button><button class="secondary small-btn" onclick="setMarkazPublish('${markazEscape(p.id)}',${p.markaz_admin_enabled===false?'false':'true'})">${p.markaz_admin_enabled===false?'Publish':'Unpublish'}</button><button class="secondary small-btn" onclick="toggleHomeSectionProduct('${markazEscape(p.id)}','show_in_new_arrivals','New Arrivals')">${p.show_in_new_arrivals?'Remove Arrival':'New Arrival'}</button><button class="secondary small-btn" onclick="toggleHomeSectionProduct('${markazEscape(p.id)}','show_in_featured','Featured')">${p.show_in_featured?'Remove Featured':'Featured'}</button><button class="secondary small-btn" onclick="togglePremiumProduct('${markazEscape(p.id)}')">${p.show_in_premium?'Remove Special':'Special'}</button><button class="secondary small-btn gm-markaz-delete" onclick="deleteProduct('${markazEscape(p.id)}')">Delete</button></div></div></article>`;
   }).join('')||'<p class="muted">اس کیٹیگری میں ابھی کوئی پروڈکٹ موجود نہیں۔</p>';
   el.innerHTML=tools+categoryButtons+'<div class="gm-markaz-admin-result-count">'+(chosen?markazEscape(chosen)+' — ':'')+visible.length+' product(s)</div><div class="gm-markaz-admin-grid">'+cards+'</div>';
 }
@@ -5208,6 +5302,10 @@ function openAdminSubpage(sectionId, pageId) {
         page.classList.add('admin-page-active');
         document.body.classList.add('gm-admin-page-open');
         page.scrollTop = 0;
+        if (sectionId === 'products' && pageId === 'bulk-pricing' && typeof gmLoadBulkPriceCategories === 'function') {
+            gmLoadBulkPriceCategories('home');
+            gmLoadBulkPriceCategories('global');
+        }
     } else if (nav) {
         nav.classList.remove('hidden');
     }
@@ -5997,7 +6095,7 @@ async function editProduct(id) {
     if (error || !product) return alert('Could not load product: ' + (error?.message || 'Product not found.'));
     $('editProductId').value = product.id;
     $('editProductName').value = product.name || '';
-    $('editProductCategory').value = product.category || '';
+    const editCategorySelect=$('editProductCategory'); const editCategoryValue=String(product.category||''); if(editCategorySelect&&editCategoryValue&&![...editCategorySelect.options].some(o=>o.value===editCategoryValue)){const opt=document.createElement('option');opt.value=editCategoryValue;opt.textContent=editCategoryValue;editCategorySelect.appendChild(opt);} if(editCategorySelect)editCategorySelect.value=editCategoryValue;
     $('editProductPrice').value = Number(product.price_usd || 0).toFixed(2);
     const editKind = gmCodSupplierKind(product.supplier_source);
     const regularPkrMode = editKind !== 'markaz' && Number(product.price_pkr || 0) > 0;
@@ -6116,7 +6214,7 @@ async function saveProductEdit() {
     if (error) return status('editProductStatus', 'Update failed: ' + error.message, 'error');
     status('editProductStatus', 'Product updated successfully.', 'ok');
     window.gmProductsCacheLoaded = false;
-    await Promise.all([loadProducts(true), loadAdmin(), loadGlobalProducts(), loadGlobalAdminProducts()]);
+    await Promise.all([loadProducts(true), loadAdmin(), loadGlobalProducts(), loadGlobalAdminProducts(), loadMarkazAdminProducts()]);
     setTimeout(() => $('editProductModal').classList.add('hidden'), 700);
 }
 
@@ -6374,39 +6472,86 @@ async function addOnlineProduct() {
 
 // Bulk pricing uses immutable base prices; the SQL migration initializes these columns.
 window.gmBulkPricePreview = window.gmBulkPricePreview || {};
+window.gmBulkPriceCategoryLoads = window.gmBulkPriceCategoryLoads || {};
+async function gmLoadBulkPriceCategories(scope){
+ const global=scope==='global',select=$(global?'gmGlobalBulkCategory':'gmHomeBulkCategory'),statusEl=$(global?'gmGlobalBulkCategoryStatus':'gmHomeBulkCategoryStatus');
+ if(!select||!sb)return;
+ if(window.gmBulkPriceCategoryLoads[scope])return window.gmBulkPriceCategoryLoads[scope];
+ if(statusEl)statusEl.textContent='کیٹیگریز لوڈ ہو رہی ہیں…';
+ const task=(async()=>{
+  let q=sb.from('products').select('name,category,category_folder,description,supplier_source,gm_base_price_pkr,gm_base_price_usd').neq('name','WEBSITE_BANNERS').neq('name','WEBSITE_GLOBAL_BANNERS');
+  q=global?q.in('supplier_source',['CJ Dropshipping','Markaz Pakistan']):q.or('supplier_source.is.null,supplier_source.not.in.("CJ Dropshipping","Markaz Pakistan")');
+  const {data,error}=await q;
+  if(error){if(statusEl)statusEl.textContent='کیٹیگریز لوڈ نہیں ہو سکیں: '+error.message;return;}
+  const counts=new Map();
+  (data||[]).filter(p=>Number(p.gm_base_price_pkr||p.gm_base_price_usd||0)>0).forEach(p=>{
+   const names=typeof gmHomeProductCategoryNames==='function'?gmHomeProductCategoryNames(p):[p.category_folder||p.category||'Other Products'];
+   [...new Set(names.map(v=>String(v||'').trim()).filter(Boolean))].forEach(name=>counts.set(name,(counts.get(name)||0)+1));
+  });
+  const selected=select.value;
+  select.innerHTML='<option value="">تمام کیٹیگریز</option>'+[...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([name,count])=>`<option value="${esc(name)}">${esc(name)} (${count})</option>`).join('');
+  if([...select.options].some(o=>o.value===selected))select.value=selected;
+  if(statusEl)statusEl.textContent=`${counts.size} کیٹیگریز دستیاب ہیں۔`;
+ })();
+ window.gmBulkPriceCategoryLoads[scope]=task;
+ try{await task;}finally{window.gmBulkPriceCategoryLoads[scope]=null;}
+}
 async function gmPreviewBulkPrice(scope){
  const global=scope==='global', mode=$(global?'gmGlobalBulkMode':'gmHomeBulkMode')?.value||'increase';
  const raw=Number($(global?'gmGlobalBulkPercent':'gmHomeBulkPercent')?.value||0);
+ const selectedCategory=$(global?'gmGlobalBulkCategory':'gmHomeBulkCategory')?.value||'';
  const out=$(global?'gmGlobalBulkPreview':'gmHomeBulkPreview');
  if(!out)return;
- if(mode!=='reset'&&(!Number.isFinite(raw)||raw<0||raw>500)){out.textContent='فیصد 0 سے 500 کے درمیان درج کریں۔';return;}
+ if(mode!=='reset'&&mode!=='savebase'&&(!Number.isFinite(raw)||raw<0||raw>500)){out.textContent='فیصد 0 سے 500 کے درمیان درج کریں۔';return;}
  out.textContent='پروڈکٹس اور نئی قیمتیں چیک ہو رہی ہیں…';
- let q=sb.from('products').select('id,name,price_pkr,price_usd,gm_base_price_pkr,gm_base_price_usd,gm_price_adjustment_percent,supplier_source').neq('name','WEBSITE_BANNERS').neq('name','WEBSITE_GLOBAL_BANNERS');
+ let q=sb.from('products').select('id,name,category,category_folder,description,price_pkr,price_usd,gm_base_price_pkr,gm_base_price_usd,gm_price_adjustment_percent,supplier_source').neq('name','WEBSITE_BANNERS').neq('name','WEBSITE_GLOBAL_BANNERS');
  q=global?q.in('supplier_source',['CJ Dropshipping','Markaz Pakistan']):q.or('supplier_source.is.null,supplier_source.not.in.("CJ Dropshipping","Markaz Pakistan")');
  const {data,error}=await q;
  if(error){out.textContent='قیمتیں حاصل نہیں ہو سکیں: '+error.message;return;}
- const rows=(data||[]).filter(p=>Number(p.gm_base_price_pkr||p.gm_base_price_usd||0)>0);
- const previews=rows.map(p=>{const basePkr=Number(p.gm_base_price_pkr||0),baseUsd=Number(p.gm_base_price_usd||0);let pct=Number(p.gm_price_adjustment_percent||0);pct=mode==='reset'?0:Math.max(-99,Math.min(500,pct+(mode==='increase'?raw:-raw)));return {id:p.id,name:p.name,basePkr,baseUsd,pct,pricePkr:basePkr?Math.round(basePkr*(1+pct/100)*100)/100:null,priceUsd:baseUsd?Math.round(baseUsd*(1+pct/100)*100)/100:null};});
- window.gmBulkPricePreview[scope]={rows:previews,mode,raw};
+ let rows=(data||[]).filter(p=>Number(p.gm_base_price_pkr||p.gm_base_price_usd||0)>0);
+ if(selectedCategory){
+  const wanted=selectedCategory.trim().toLocaleLowerCase();
+  rows=rows.filter(p=>{
+   const names=typeof gmHomeProductCategoryNames==='function'?gmHomeProductCategoryNames(p):[p.category_folder||p.category||'Other Products'];
+   return names.some(name=>String(name||'').trim().toLocaleLowerCase()===wanted);
+  });
+ }
+ const previews=rows.map(p=>{
+  const basePkr=Number(p.gm_base_price_pkr||0),baseUsd=Number(p.gm_base_price_usd||0);
+  if(mode==='savebase'){
+   const currentPkr=Number(p.price_pkr||basePkr||0),currentUsd=Number(p.price_usd||baseUsd||0);
+   return {id:p.id,name:p.name,basePkr:currentPkr,baseUsd:currentUsd,pct:0,pricePkr:currentPkr||null,priceUsd:currentUsd||null,savebase:true};
+  }
+  let pct=Number(p.gm_price_adjustment_percent||0);
+  pct=mode==='reset'?0:Math.max(-99,Math.min(500,pct+(mode==='increase'?raw:-raw)));
+  return {id:p.id,name:p.name,basePkr,baseUsd,pct,pricePkr:basePkr?Math.round(basePkr*(1+pct/100)*100)/100:null,priceUsd:baseUsd?Math.round(baseUsd*(1+pct/100)*100)/100:null};
+ });
+ window.gmBulkPricePreview[scope]={rows:previews,mode,raw,category:selectedCategory};
  const fmt=n=>Number(n||0).toLocaleString('en-PK',{maximumFractionDigits:2});
- const sample=previews.slice(0,3).map(x=>`${x.name}: ${x.basePkr?('Rs '+fmt(x.basePkr)+' → Rs '+fmt(x.pricePkr)):('$'+fmt(x.baseUsd)+' → $'+fmt(x.priceUsd))} (${x.pct>=0?'+':''}${x.pct}%)`).join('<br>');
- out.innerHTML=`<b>${previews.length} پروڈکٹس متاثر ہوں گی۔</b><br>${sample||'کوئی قیمت والی پروڈکٹ نہیں ملی۔'}<br><button class="primary" type="button" style="margin-top:10px;" onclick="gmConfirmBulkPrice('${scope}')" ${previews.length?'':'disabled'}>Confirm — تمام ${previews.length} قیمتیں تبدیل کریں</button>`;
+ const sample=previews.slice(0,3).map(x=>`${x.name}: ${x.basePkr?('Rs '+fmt(x.basePkr)+' → Rs '+fmt(x.pricePkr)):('$'+fmt(x.baseUsd)+' → $'+fmt(x.priceUsd))}${x.savebase?' (نئی اصل قیمت)':' ('+(x.pct>=0?'+':'')+x.pct+'%)'}`).join('<br>');
+ const categoryLabel=selectedCategory?`کیٹیگری ${selectedCategory} کی `:'تمام کیٹیگریز کی ';
+ const actionLabel=mode==='savebase'?'Save current prices as new original':'Confirm — تمام قیمتیں تبدیل کریں';
+ out.innerHTML=`<b>${previews.length} پروڈکٹس ${categoryLabel}${mode==='savebase'?'کی موجودہ قیمت نئی اصل قیمت کے طور پر محفوظ ہوں گی۔':'متاثر ہوں گی۔'}</b><br>${sample||'اس کیٹیگری میں کوئی قیمت والی پروڈکٹ نہیں ملی۔'}<br><button class="primary" type="button" style="margin-top:10px;" onclick="gmConfirmBulkPrice('${scope}')" ${previews.length?'':'disabled'}>${actionLabel} (${previews.length})</button>`;
 }
 async function gmConfirmBulkPrice(scope){
  const preview=window.gmBulkPricePreview?.[scope];if(!preview||!preview.rows.length)return;
- if(!confirm(`${preview.rows.length} پروڈکٹس کی قیمتیں تبدیل ہوں گی۔ کیا آپ تصدیق کرتے ہیں؟`))return;
- const out=$(scope==='global'?'gmGlobalBulkPreview':'gmHomeBulkPreview');if(out)out.textContent='قیمتیں محفوظ ہو رہی ہیں…';
+ const savebase=preview.mode==='savebase';
+ const scopeLabel=scope==='global'?'Global Products':'Home Products';
+ const categoryLabel=preview.category?` (${preview.category})`:'';
+ if(!confirm(savebase?`${preview.rows.length} ${scopeLabel}${categoryLabel} کی موجودہ قیمت نئی اصل قیمت کے طور پر محفوظ ہوگی۔ موجودہ فروخت کی قیمت تبدیل نہیں ہوگی۔ کیا آپ تصدیق کرتے ہیں؟`:`${preview.rows.length} ${scopeLabel}${categoryLabel} پروڈکٹس کی قیمتیں تبدیل ہوں گی۔ کیا آپ تصدیق کرتے ہیں؟`))return;
+ const out=$(scope==='global'?'gmGlobalBulkPreview':'gmHomeBulkPreview');if(out)out.textContent=savebase?'نئی اصل قیمت محفوظ ہو رہی ہے…':'قیمتیں محفوظ ہو رہی ہیں…';
  for(let i=0;i<preview.rows.length;i+=25){
   const batch=preview.rows.slice(i,i+25);
-  const results=await Promise.all(batch.map(r=>sb.from('products').update({price_pkr:r.pricePkr,price_usd:r.priceUsd,gm_price_adjustment_percent:r.pct}).eq('id',r.id)));
+  const results=await Promise.all(batch.map(r=>savebase
+   ?sb.from('products').update({gm_base_price_pkr:r.pricePkr,gm_base_price_usd:r.priceUsd,gm_price_adjustment_percent:0}).eq('id',r.id)
+   :sb.from('products').update({price_pkr:r.pricePkr,price_usd:r.priceUsd,gm_price_adjustment_percent:r.pct}).eq('id',r.id)));
   const failed=results.find(x=>x.error);if(failed){if(out)out.textContent='کچھ قیمتیں محفوظ نہیں ہوئیں: '+failed.error.message+'؛ براہِ کرم دوبارہ Preview کریں۔';return;}
  }
  window.gmProductsCacheLoaded=false;window.gmGlobalProductsCacheAt=0;
  await Promise.all([loadProducts(true),loadGlobalProducts(),loadAdmin()]);
- if(out)out.textContent=`مکمل ہوگیا: ${preview.rows.length} پروڈکٹس کی قیمتیں اپڈیٹ ہو گئیں۔ مجموعی فیصد اصل قیمت سے حساب کیا گیا ہے۔`;
+ if(out)out.textContent=savebase?`مکمل ہوگیا: ${preview.rows.length} ${scopeLabel}${categoryLabel}کی موجودہ قیمت نئی اصل قیمت کے طور پر محفوظ ہوگئی۔ فروخت کی موجودہ قیمت برقرار ہے۔`:`مکمل ہوگیا: ${preview.rows.length} ${scopeLabel}${categoryLabel}پروڈکٹس کی قیمتیں اپڈیٹ ہو گئیں۔ مجموعی فیصد اصل قیمت سے حساب کیا گیا ہے۔`;
  window.gmBulkPricePreview[scope]=null;
 }
-
 let productQty = 1;
 
 function updateQty(change) {
@@ -15976,7 +16121,7 @@ body.gm-v53-user-scrolling #gmGlobalCategoryPageGrid .gm-global-compact-card::af
   };
 })();
 </script>
-<script id="gm-checkout-saved-address-choice-js-v1">
+<script id="gm-checkout-saved-address-choice-v1">
 (function(){
   const $id=(id)=>document.getElementById(id);
   function key(){const uid=(typeof user!=='undefined'&&user)?user.id:null;return 'gm_network_saved_checkout_address_'+String(uid||'guest');}

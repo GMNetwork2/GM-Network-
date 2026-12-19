@@ -17114,3 +17114,53 @@ body.gm-v53-user-scrolling #productViewPage .gm-pvp-related-card {
  }
 }
 </style>
+
+
+<style id="gm-v65-view-detail-save-one-line-webview-fit">
+/* Keep SAVE/OFF labels on one line in every View Details product group.
+   Scoped to the View Details page; no pricing, cart or JS behavior changes. */
+#productViewPage .gm-pvp-product-card .gm-global-card-actions,
+#productViewPage .gm-pvp-related-card .gm-global-card-actions,
+#productViewPage .gm-unified-product-card .gm-global-card-actions{
+  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+  justify-content:space-between!important;gap:3px!important;width:100%!important;
+  min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+}
+#productViewPage .gm-pvp-product-card .gm-global-card-actions .gm-card-discount-label,
+#productViewPage .gm-pvp-related-card .gm-global-card-actions .gm-card-discount-label,
+#productViewPage .gm-unified-product-card .gm-global-card-actions .gm-card-discount-label{
+  display:inline-flex!important;flex:1 1 0!important;width:0!important;min-width:0!important;max-width:100%!important;
+  height:24px!important;min-height:24px!important;box-sizing:border-box!important;
+  align-items:center!important;justify-content:center!important;margin:0!important;padding:0 2px!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;
+  overflow-wrap:normal!important;word-break:keep-all!important;
+  font-size:clamp(4.4px,1.25vw,6.2px)!important;line-height:1!important;
+  letter-spacing:-.32px!important;text-align:center!important;font-weight:900!important;
+}
+#productViewPage .gm-pvp-product-card .gm-global-card-actions .gm-global-view-button,
+#productViewPage .gm-pvp-related-card .gm-global-card-actions .gm-global-view-button,
+#productViewPage .gm-unified-product-card .gm-global-card-actions .gm-global-view-button{
+  display:inline-flex!important;flex:0 0 53px!important;width:53px!important;min-width:53px!important;max-width:53px!important;
+  height:24px!important;min-height:24px!important;box-sizing:border-box!important;
+  align-items:center!important;justify-content:center!important;margin:0!important;padding:0 2px!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;
+  font-size:6.2px!important;line-height:1!important;border-radius:8px!important;
+}
+@media(max-width:380px){
+ #productViewPage .gm-pvp-product-card .gm-global-card-actions,
+ #productViewPage .gm-pvp-related-card .gm-global-card-actions,
+ #productViewPage .gm-unified-product-card .gm-global-card-actions{gap:2px!important;}
+ #productViewPage .gm-pvp-product-card .gm-global-card-actions .gm-global-view-button,
+ #productViewPage .gm-pvp-related-card .gm-global-card-actions .gm-global-view-button,
+ #productViewPage .gm-unified-product-card .gm-global-card-actions .gm-global-view-button{
+  flex-basis:49px!important;width:49px!important;min-width:49px!important;max-width:49px!important;
+  height:23px!important;min-height:23px!important;font-size:5.8px!important;
+ }
+ #productViewPage .gm-pvp-product-card .gm-global-card-actions .gm-card-discount-label,
+ #productViewPage .gm-pvp-related-card .gm-global-card-actions .gm-card-discount-label,
+ #productViewPage .gm-unified-product-card .gm-global-card-actions .gm-card-discount-label{
+  height:23px!important;min-height:23px!important;padding:0 1px!important;
+  font-size:clamp(4px,1.1vw,5.4px)!important;letter-spacing:-.38px!important;
+ }
+}
+</style>
